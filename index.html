@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LNH GM 26" />
+  <meta name="theme-color" content="#020617" />
+  <title>Mode Franchise LNH 2026-2027</title>
+  <!-- Icône PWA inline -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%23020617'/%3E%3Cpath d='M60 12 L104 28 L96 84 C90 100 76 108 60 112 C44 108 30 100 24 84 L16 28 Z' fill='%230ea5e9' stroke='%23ffffff' stroke-width='5'/%3E%3Ctext x='60' y='68' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='28' fill='%23ffffff'%3ELNH%3C/text%3E%3Ctext x='60' y='90' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='16' fill='%23020617'%3EGM 26%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%23020617'/%3E%3Cpath d='M60 12 L104 28 L96 84 C90 100 76 108 60 112 C44 108 30 100 24 84 L16 28 Z' fill='%230ea5e9' stroke='%23ffffff' stroke-width='5'/%3E%3Ctext x='60' y='68' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='28' fill='%23ffffff'%3ELNH%3C/text%3E%3Ctext x='60' y='90' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='16' fill='%23020617'%3EGM 26%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #020617;
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.2s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-sky-500/30">
+
+  <!-- Conteneur Principal -->
+  <div id="app" class="flex-1 flex flex-col max-w-2xl w-full mx-auto relative pb-20"></div>
+
+  <!-- Barre de Navigation Mobile (fixe en bas) -->
+  <nav id="bottom-nav" class="hidden fixed bottom-0 inset-x-0 z-40 bg-slate-950/95 backdrop-blur-md border-t border-slate-800/90 max-w-2xl mx-auto">
+    <div class="grid grid-cols-5 h-16 px-1">
+      <button onclick="setTab('sim')" id="nav-sim" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 active:scale-95 transition">
+        <span class="text-lg">🏒</span>
+        <span class="text-[10px] font-bold">Sim</span>
+      </button>
+      <button onclick="setTab('team')" id="nav-team" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 active:scale-95 transition">
+        <span class="text-lg">📋</span>
+        <span class="text-[10px] font-bold">Équipe</span>
+      </button>
+      <button onclick="setTab('league')" id="nav-league" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 active:scale-95 transition">
+        <span class="text-lg">🏆</span>
+        <span class="text-[10px] font-bold">Ligue</span>
+      </button>
+      <button onclick="setTab('trade')" id="nav-trade" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 active:scale-95 transition">
+        <span class="text-lg">🤝</span>
+        <span class="text-[10px] font-bold">Échanges</span>
+      </button>
+      <button onclick="setTab('post')" id="nav-post" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 active:scale-95 transition">
+        <span class="text-lg">⭐</span>
+        <span class="text-[10px] font-bold" id="nav-post-label">Séries</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal Global -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4" onclick="if(event.target===this) closeModal()">
+    <div id="modal-content" class="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-4 shadow-2xl animate-fade-up"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed top-3 inset-x-0 z-50 flex flex-col items-center gap-2 pointer-events-none px-4"></div>
+
+<script>
+/* ============================================================================
+ * 1. CONSTANTES, VISUELS OFFICIELS (LOGOS 32 ÉQUIPES + EXPANSION + 200+ PHOTOS)
+ * ============================================================================ */
+const SALARY_CAP = 95.5;
+const SAVE_KEY = 'nhl_gm_2026_franchise_v2';
+
+const REAL_NHL_TEAM_CODES = new Set([
+  'ANA','BOS','BUF','CAR','CBJ','CGY','CHI','COL','DAL','DET','EDM','FLA',
+  'LAK','MIN','MTL','NJD','NSH','NYI','NYR','OTT','PHI','PIT','SEA','SJS',
+  'STL','TBL','TOR','UTA','VAN','VGK','WPG','WSH'
+]);
+
+const NHL_PLAYER_IDS = {
+  // MONTRÉAL (MTL)
+  'nick suzuki': 8480018, 'cole caufield': 8481540, 'juraj slafkovsky': 8483515,
+  'ivan demidov': 8484984, 'lane hutson': 8483457, 'kaiden guhle': 8482087,
+  'noah dobson': 8480865, 'patrik laine': 8479339, 'kirby dach': 8481523,
+  'alex newhook': 8481618, 'mike matheson': 8476875, 'sam montembeault': 8478470,
+  'samuel montembeault': 8478470, 'jake evans': 8478133, 'josh anderson': 8476981,
+  'brendan gallagher': 8475848, 'arber xhekaj': 8482964, 'alexandre carrier': 8478851,
+  'zach bolduc': 8482737, 'oliver kapanen': 8482775, 'jakub dobes': 8482487,
+  'jacob fowler': 8484170, 'david reinbacher': 8484221, 'michael hage': 8484797,
+  // EDM, CGY, VAN
+  'connor mcdavid': 8478402, 'leon draisaitl': 8477934, 'evan bouchard': 8480803,
+  'zach hyman': 8475786, 'ryan nugent hopkins': 8476454, 'darnell nurse': 8477498,
+  'mattias ekholm': 8475218, 'stuart skinner': 8479973, 'quinn hughes': 8480800,
+  'elias pettersson': 8480012, 'j t miller': 8476468, 'brock boeser': 8478444,
+  'thatcher demko': 8477967, 'filip hronek': 8479425, 'conor garland': 8478856,
+  'jake debrusk': 8478498, 'nazem kadri': 8475172, 'jonathan huberdeau': 8476456,
+  'mackenzie weegar': 8477346, 'rasmus andersson': 8478397, 'dustin wolf': 8481692,
+  'matt coronato': 8482679, 'blake coleman': 8476399, 'zayne parekh': 8484792,
+  // TOR, OTT, BOS, BUF
+  'auston matthews': 8479318, 'william nylander': 8477939, 'mitch marner': 8478483,
+  'john tavares': 8475166, 'matthew knies': 8482720, 'morgan rielly': 8476853,
+  'joseph woll': 8479361, 'anthony stolarz': 8476932, 'chris tanev': 8475690,
+  'brady tkachuk': 8480801, 'tim stutzle': 8482116, 'jake sanderson': 8482105,
+  'drake batherson': 8480208, 'thomas chabot': 8478469, 'linus ullmark': 8476999,
+  'dylan cozens': 8481528, 'shane pinto': 8481596, 'claude giroux': 8473512,
+  'david pastrnak': 8477956, 'charlie mcavoy': 8479325, 'jeremy swayman': 8480280,
+  'hampus lindholm': 8476854, 'elias lindholm': 8477496, 'pavel zacha': 8478401,
+  'brad marchand': 8473419, 'rasmus dahlin': 8480839, 'tage thompson': 8479420,
+  'alex tuch': 8477949, 'owen power': 8482671, 'jj peterka': 8482175,
+  'ukko pekka luukkonen': 8480045, 'josh norris': 8480064, 'bowen byram': 8481524,
+  // FLA, TBL, DET
+  'aleksander barkov': 8477493, 'matthew tkachuk': 8479314, 'sam reinhart': 8477933,
+  'sergei bobrovsky': 8475683, 'gustav forsling': 8478055, 'aaron ekblad': 8477932,
+  'carter verhaeghe': 8477409, 'sam bennett': 8477935, 'anton lundell': 8482113,
+  'seth jones': 8477495, 'nikita kucherov': 8476453, 'brayden point': 8478010,
+  'victor hedman': 8475167, 'andrei vasilevskiy': 8476883, 'jake guentzel': 8477404,
+  'brandon hagel': 8479542, 'anthony cirelli': 8478519, 'dylan larkin': 8477946,
+  'lucas raymond': 8482078, 'moritz seider': 8481542, 'alex debrincat': 8479337,
+  'patrick kane': 8474141, 'simon edvinsson': 8482762, 'marco kasper': 8483464,
+  'john gibson': 8476434, 'sebastian cossa': 8482750,
+  // CAR, NJD, NYR, NYI, PIT, WSH, PHI, CBJ
+  'sebastian aho': 8478427, 'seth jarvis': 8482093, 'andrei svechnikov': 8480830,
+  'jaccob slavin': 8476958, 'nikolaj ehlers': 8477940, 'pyotr kochetkov': 8481611,
+  'logan stankoven': 8482702, 'alexander nikishin': 8482100, 'jack hughes': 8481559,
+  'nico hischier': 8480002, 'jesper bratt': 8479407, 'luke hughes': 8482684,
+  'dougie hamilton': 8476462, 'timo meier': 8478414, 'jacob markstrom': 8474593,
+  'simon nemec': 8483495, 'artemi panarin': 8478550, 'igor shesterkin': 8478048,
+  'adam fox': 8479323, 'mika zibanejad': 8476459, 'vincent trocheck': 8476389,
+  'alexis lafreniere': 8482109, 'mathew barzal': 8478445, 'bo horvat': 8477500,
+  'ilya sorokin': 8478009, 'matthew schaefer': 8485366, 'alexander romanov': 8481014,
+  'sidney crosby': 8471675, 'evgeni malkin': 8471215, 'erik karlsson': 8474578,
+  'kris letang': 8471724, 'bryan rust': 8475810, 'rickard rakell': 8476483,
+  'tristan jarry': 8477465, 'alex ovechkin': 8471214, 'dylan strome': 8478440,
+  'john carlson': 8474590, 'pierre luc dubois': 8479400, 'tom wilson': 8476880,
+  'jakob chychrun': 8479345, 'logan thompson': 8480313, 'ryan leonard': 8484178,
+  'matvei michkov': 8484387, 'travis konecny': 8478439, 'owen tippett': 8480015,
+  'travis sanheim': 8477948, 'trevor zegras': 8481533, 'samuel ersson': 8481035,
+  'zach werenski': 8478460, 'kirill marchenko': 8480893, 'adam fantilli': 8484166,
+  'kent johnson': 8482660, 'sean monahan': 8477497, 'elvis merzlikins': 8478007,
+  'cayden lindstrom': 8484796,
+  // COL, DAL, WPG, MIN, NSH, STL, CHI, UTA
+  'nathan mackinnon': 8477492, 'cale makar': 8480069, 'martin necas': 8480039,
+  'devon toews': 8478038, 'valeri nichushkin': 8477501, 'artturi lehkonen': 8477476,
+  'mackenzie blackwood': 8478406, 'mikko rantanen': 8478420, 'jason robertson': 8480027,
+  'miro heiskanen': 8480036, 'roope hintz': 8478449, 'wyatt johnston': 8482740,
+  'jake oettinger': 8479979, 'thomas harley': 8481581, 'connor hellebuyck': 8476945,
+  'kyle connor': 8478398, 'mark scheifele': 8476460, 'josh morrissey': 8477504,
+  'gabriel vilardi': 8480014, 'cole perfetti': 8482149, 'kirill kaprizov': 8478864,
+  'matt boldy': 8481557, 'joel eriksson ek': 8478493, 'brock faber': 8482122,
+  'filip gustavsson': 8479406, 'marco rossi': 8482079, 'zeev buium': 8484798,
+  'filip forsberg': 8476887, 'roman josi': 8474600, 'juuse saros': 8477424,
+  'steven stamkos': 8474564, 'jonathan marchessault': 8476539, 'ryan o reilly': 8475158,
+  'robert thomas': 8480023, 'jordan kyrou': 8479385, 'dylan holloway': 8482077,
+  'pavel buchnevich': 8477402, 'colton parayko': 8476892, 'jordan binnington': 8476412,
+  'philip broberg': 8481598, 'dalibor dvorsky': 8484176, 'connor bedard': 8484144,
+  'frank nazar': 8483493, 'alex vlasic': 8481568, 'spencer knight': 8481519,
+  'teuvo teravainen': 8476882, 'artyom levshunov': 8484783, 'clayton keller': 8479343,
+  'logan cooley': 8483431, 'dylan guenther': 8482699, 'mikhail sergachev': 8479410,
+  'nick schmaltz': 8477951, 'karel vejmelka': 8478872, 'tij iginla': 8484795,
+  // VGK, LAK, SEA, ANA, SJS
+  'jack eichel': 8478403, 'mark stone': 8475913, 'shea theodore': 8477447,
+  'tomas hertl': 8476881, 'noah hanifin': 8478396, 'adin hill': 8478499,
+  'william karlsson': 8476448, 'adrian kempe': 8477960, 'kevin fiala': 8477942,
+  'anze kopitar': 8471685, 'quinton byfield': 8482124, 'drew doughty': 8474563,
+  'darcy kuemper': 8475311, 'brandt clarke': 8482730, 'matty beniers': 8482665,
+  'jared mccann': 8477955, 'vince dunn': 8478407, 'brandon montour': 8477986,
+  'joey daccord': 8478916, 'shane wright': 8483524, 'kaapo kakko': 8481554,
+  'leo carlsson': 8484153, 'mason mctavish': 8482745, 'cutter gauthier': 8483445,
+  'troy terry': 8478873, 'lukas dostal': 8480843, 'pavel mintyukov': 8483490,
+  'beckett sennecke': 8484762, 'macklin celebrini': 8484801, 'will smith': 8484227,
+  'william eklund': 8482667, 'tyler toffoli': 8475726, 'yaroslav askarov': 8482137,
+  'sam dickinson': 8484806, 'michael misa': 8485402
+};
+
+function normalizeName(name) {
+  return String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function makeExpansionCrestDataUri(code, color = '#0284c7') {
+  let svg = '';
+  if (code === 'QUE') {
+    svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#005eb8" stroke="#ffffff" stroke-width="5"/><path d="M26 78 C26 42 52 28 74 28 C90 28 96 42 96 58 L80 58 C80 48 74 42 66 42 C52 42 44 54 44 78 Z" fill="#dc2626" stroke="#ffffff" stroke-width="4"/><circle cx="72" cy="70" r="9" fill="#ffffff"/><path d="M24 88 L96 88" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><text x="60" y="107" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="14" fill="#ffffff">NORDIQUES</text></svg>`;
+  } else if (code === 'HOU') {
+    svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f294a"/><stop offset="100%" stop-color="#061224"/></linearGradient></defs><path d="M60 6 L108 24 L100 84 C94 102 78 112 60 116 C42 112 26 102 20 84 L12 24 Z" fill="url(#hg)" stroke="#e2e8f0" stroke-width="5"/><path d="M60 18 L84 68 L66 62 L60 80 L54 62 L36 68 Z" fill="#ef4444" stroke="#ffffff" stroke-width="2.5"/><polygon points="60,26 63,35 72,35 65,40 68,49 60,44 52,49 55,40 48,35 57,35" fill="#facc15"/><text x="60" y="100" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="17" fill="#ffffff">AEROS</text></svg>`;
+  } else if (code === 'ATL') {
+    svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7c2d12"/><stop offset="100%" stop-color="#1c1917"/></linearGradient></defs><path d="M60 8 L108 26 L98 86 L60 114 L22 86 L12 26 Z" fill="url(#ag)" stroke="#f59e0b" stroke-width="5"/><path d="M26 52 Q44 30 60 48 Q76 30 94 52 Q76 62 60 82 Q44 62 26 52 Z" fill="#f97316" stroke="#fde047" stroke-width="2.5"/><text x="60" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="16" fill="#fef3c7">ATLANTA</text></svg>`;
+  } else if (code === 'HFD') {
+    svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="8" y="8" width="104" height="104" rx="22" fill="#065f46" stroke="#ffffff" stroke-width="5"/><path d="M24 44 C36 22 52 24 60 44 C68 24 84 22 96 44 C82 42 70 50 60 66 C50 50 38 42 24 44 Z" fill="#38bdf8" stroke="#ffffff" stroke-width="3"/><text x="60" y="98" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="24" fill="#ffffff">W</text></svg>`;
+  } else if (code === 'KCS') {
+    svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#991b1b"/></linearGradient></defs><path d="M60 6 L108 26 L102 82 C96 100 78 110 60 116 C42 110 24 100 18 82 L12 26 Z" fill="url(#kg)" stroke="#fbbf24" stroke-width="5"/><path d="M32 58 L42 34 L60 48 L78 34 L88 58 Z" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/><text x="60" y="88" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="24" fill="#ffffff">KC</text><text x="60" y="104" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="11" fill="#fde68a">SCOUTS</text></svg>`;
+  } else {
+    svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><path d="M60 6 L108 24 L100 84 L60 114 L20 84 L12 24 Z" fill="${color}" stroke="#ffffff" stroke-width="5"/><text x="60" y="72" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="30" fill="#ffffff">${code}</text></svg>`;
+  }
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+function getTeamLogoUrl(teamOrCode) {
+  const code = typeof teamOrCode === 'string' ? teamOrCode : (teamOrCode?.code || '');
+  const color = typeof teamOrCode === 'object' ? (teamOrCode?.color || '#0284c7') : (state?.teams?.[code]?.color || '#0284c7');
+  if (REAL_NHL_TEAM_CODES.has(code)) return `https://assets.nhle.com/logos/nhl/svg/${code}_dark.svg`;
+  if (code === 'QUE') return 'https://content.sportslogos.net/logos/1/32/full/ogouihgcfcycg1mhymfjhnzwf.gif';
+  if (code === 'HFD') return 'https://assets.nhle.com/logos/nhl/svg/HFD_19921993-19961997_dark.svg';
+  return makeExpansionCrestDataUri(code, color);
+}
+
+function teamLogoHtml(teamOrCode, sizeClass = 'w-8 h-8') {
+  const code = typeof teamOrCode === 'string' ? teamOrCode : (teamOrCode?.code || 'LNH');
+  const color = typeof teamOrCode === 'object' ? (teamOrCode?.color || '#0284c7') : (state?.teams?.[code]?.color || '#0284c7');
+  const primary = getTeamLogoUrl(teamOrCode);
+  const fallback = makeExpansionCrestDataUri(code, color);
+  return `<img src="${primary}" alt="${code}" loading="lazy" class="${sizeClass} object-contain select-none drop-shadow" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${fallback}';" />`;
+}
+
+function makeJerseyAvatarUri(player, team) {
+  const bg = team?.color || '#1e293b';
+  const parts = String(player?.name || 'NH').trim().split(/\s+/);
+  const initials = ((parts[0]?.[0] || '') + (parts[parts.length - 1]?.[0] || '')).toUpperCase() || 'NH';
+  const pos = player?.pos || '';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="jg" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#020617"/></radialGradient></defs><rect width="100" height="100" rx="50" fill="url(#jg)"/><circle cx="50" cy="34" r="15" fill="#e2e8f0"/><path d="M35 31 C35 18 65 18 65 31 Z" fill="${bg}"/><path d="M16 96 L24 58 L38 52 L50 60 L62 52 L76 58 L84 96 Z" fill="${bg}" stroke="#ffffff" stroke-width="2.5"/><path d="M22 76 L78 76" stroke="#ffffff" stroke-width="3" opacity="0.85"/><text x="50" y="72" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="16" fill="#ffffff">${initials}</text><text x="50" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="10" fill="#cbd5e1">${pos}</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+function getPlayerPhotoUrl(player) {
+  if (!player) return null;
+  if (player.photoUrl && /^https?:\/\//i.test(player.photoUrl)) return player.photoUrl;
+  const id = NHL_PLAYER_IDS[normalizeName(player.name)];
+  return id ? `https://assets.nhle.com/mugs/nhl/latest/${id}.png` : null;
+}
+
+function playerAvatarHtml(player, team, sizeClass = 'w-8 h-8') {
+  const url = getPlayerPhotoUrl(player);
+  const fallback = makeJerseyAvatarUri(player, team);
+  const ring = team?.color || '#38bdf8';
+  return `<img src="${url || fallback}" alt="${player?.name || ''}" loading="lazy" class="${sizeClass} rounded-full object-cover object-top bg-slate-900 border-2 shrink-0 shadow" style="border-color:${ring};" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${fallback}';" />`;
+}
+
+/* ============================================================================
+ * 2. DONNÉES DES 32 ÉQUIPES LNH + 5 ÉQUIPES D'EXPANSION + COACHS
+ * ============================================================================ */
+const TEAM_META = [
+  // ATLANTIQUE
+  { code:'MTL', name:'Canadiens de Montréal', div:'Atlantique', conf:'Est', color:'#af1e2d', goal:'Séries', core:[
+    ['Nick Suzuki','C',27,89,'E',7.88,4,'C'],['Cole Caufield','AG',25,88,'E',7.85,5],['Juraj Slafkovsky','AG',22,86,'E',7.60,7],
+    ['Ivan Demidov','AD',20,86,'F',0.95,2],['Patrik Laine','AD',28,84,'T6',8.70,1],['Kirby Dach','C',25,82,'T6',3.36,1],
+    ['Zach Bolduc','AG',23,81,'T6',0.95,2],['Alex Newhook','C',25,80,'T9',2.90,2],['Noah Dobson','D',26,88,'E',9.50,7],
+    ['Lane Hutson','D',22,87,'F',0.95,1],['Kaiden Guhle','D',24,84,'T4',5.55,5],['Mike Matheson','D',32,83,'T4',4.88,1],
+    ['Sam Montembeault','G',29,85,'T4',3.15,2],['Jakub Dobes','G',25,80,'T6',0.95,2]
+  ], ahl:[['Jacob Fowler','G',21,77,'E',0.95,3],['David Reinbacher','D',21,78,'T4',0.95,2],['Michael Hage','C',20,76,'E',0.95,3]] },
+  { code:'BOS', name:'Bruins de Boston', div:'Atlantique', conf:'Est', color:'#ffb81c', goal:'Séries', core:[
+    ['David Pastrnak','AD',30,93,'F',11.25,6,'C'],['Elias Lindholm','C',31,85,'T6',7.75,5],['Pavel Zacha','C',29,83,'T6',4.75,2],
+    ['Brad Marchand','AG',38,84,'T6',5.50,1],['Charlie McAvoy','D',28,90,'E',9.50,5],['Hampus Lindholm','D',32,85,'T4',6.50,4],
+    ['Jeremy Swayman','G',27,88,'E',8.25,6]
+  ]},
+  { code:'BUF', name:'Sabres de Buffalo', div:'Atlantique', conf:'Est', color:'#003087', goal:'Séries', core:[
+    ['Tage Thompson','C',28,89,'E',7.14,5],['Alex Tuch','AD',30,85,'T6',4.75,1],['Josh Norris','C',27,84,'T6',7.95,4],
+    ['JJ Peterka','AD',24,85,'E',5.50,4],['Rasmus Dahlin','D',26,91,'F',11.00,6,'C'],['Owen Power','D',23,85,'E',8.35,5],
+    ['Bowen Byram','D',25,84,'T4',5.50,3],['Ukko-Pekka Luukkonen','G',27,85,'T4',4.75,3]
+  ]},
+  { code:'DET', name:'Red Wings de Detroit', div:'Atlantique', conf:'Est', color:'#ce1126', goal:'Séries', core:[
+    ['Dylan Larkin','C',30,88,'E',8.70,5,'C'],['Lucas Raymond','AD',24,88,'E',8.08,6],['Alex DeBrincat','AG',28,86,'T6',7.88,2],
+    ['Patrick Kane','AD',37,83,'T6',4.00,1],['Marco Kasper','C',22,82,'T6',0.95,2],['Moritz Seider','D',25,89,'E',8.55,5],
+    ['Simon Edvinsson','D',23,84,'E',4.50,4],['John Gibson','G',33,84,'T4',6.40,1]
+  ], ahl:[['Sebastian Cossa','G',23,78,'E',0.95,2]] },
+  { code:'FLA', name:'Panthers de la Floride', div:'Atlantique', conf:'Est', color:'#c8102e', goal:'Coupe Stanley', core:[
+    ['Aleksander Barkov','C',31,93,'F',10.00,4,'C'],['Matthew Tkachuk','AD',28,92,'F',9.50,4],['Sam Reinhart','AD',30,90,'E',8.63,6],
+    ['Carter Verhaeghe','AG',31,86,'T6',7.00,6],['Sam Bennett','C',30,85,'T6',7.00,5],['Anton Lundell','C',25,84,'T6',5.00,4],
+    ['Gustav Forsling','D',30,88,'E',5.75,6],['Seth Jones','D',31,85,'T4',7.00,4],['Aaron Ekblad','D',30,85,'T4',7.50,4],
+    ['Sergei Bobrovsky','G',38,87,'E',8.00,1]
+  ]},
+  { code:'OTT', name:'Sénateurs d\'Ottawa', div:'Atlantique', conf:'Est', color:'#c52032', goal:'Séries', core:[
+    ['Brady Tkachuk','AG',27,89,'E',8.21,2,'C'],['Tim Stutzle','C',24,90,'F',8.35,5],['Drake Batherson','AD',28,85,'T6',4.98,2],
+    ['Dylan Cozens','C',25,84,'T6',7.10,4],['Shane Pinto','C',25,83,'T6',3.75,2],['Jake Sanderson','D',24,89,'F',8.05,6],
+    ['Thomas Chabot','D',29,85,'T4',8.00,2],['Linus Ullmark','G',33,88,'E',8.25,3]
+  ]},
+  { code:'TBL', name:'Lightning de Tampa Bay', div:'Atlantique', conf:'Est', color:'#002868', goal:'Coupe Stanley', core:[
+    ['Nikita Kucherov','AD',33,95,'F',9.50,2],['Brayden Point','C',30,91,'E',9.50,4],['Jake Guentzel','AG',31,89,'E',9.00,5],
+    ['Brandon Hagel','AG',28,87,'E',6.50,6],['Anthony Cirelli','C',29,85,'T6',6.25,5],['Victor Hedman','D',35,89,'E',8.00,3,'C'],
+    ['Andrei Vasilevskiy','G',32,91,'F',9.50,2]
+  ]},
+  { code:'TOR', name:'Maple Leafs de Toronto', div:'Atlantique', conf:'Est', color:'#00205b', goal:'Coupe Stanley', core:[
+    ['Auston Matthews','C',29,95,'F',13.25,2,'C'],['William Nylander','AD',30,91,'E',11.50,6],['Mitch Marner','AD',29,91,'E',11.50,5],
+    ['Matthew Knies','AG',24,86,'E',6.50,5],['John Tavares','C',36,85,'T6',5.50,2],['Morgan Rielly','D',32,86,'T4',7.50,4],
+    ['Chris Tanev','D',36,83,'T4',4.50,4],['Joseph Woll','G',28,86,'T4',3.67,2],['Anthony Stolarz','G',32,85,'T4',2.50,1]
+  ]},
+  // MÉTROPOLITAINE
+  { code:'CAR', name:'Hurricanes de la Caroline', div:'Métropolitaine', conf:'Est', color:'#cc0000', goal:'Coupe Stanley', core:[
+    ['Sebastian Aho','C',29,91,'E',9.75,6,'C'],['Seth Jarvis','AD',24,88,'E',7.42,6],['Andrei Svechnikov','AD',26,87,'E',7.75,3],
+    ['Nikolaj Ehlers','AG',30,86,'T6',7.50,4],['Logan Stankoven','AD',23,83,'T6',0.95,2],['Jaccob Slavin','D',32,89,'E',6.46,7],
+    ['Alexander Nikishin','D',25,84,'E',0.95,2],['Pyotr Kochetkov','G',27,86,'T4',2.00,2]
+  ]},
+  { code:'CBJ', name:'Blue Jackets de Columbus', div:'Métropolitaine', conf:'Est', color:'#002654', goal:'Reconstruction', core:[
+    ['Adam Fantilli','C',22,87,'F',0.95,1],['Kirill Marchenko','AD',26,86,'E',3.85,2],['Kent Johnson','AG',24,84,'E',1.80,2],
+    ['Sean Monahan','C',31,84,'T6',5.50,3],['Zach Werenski','D',29,91,'F',9.58,2,'C'],['Elvis Merzlikins','G',32,83,'T4',5.40,1]
+  ], ahl:[['Cayden Lindstrom','C',20,77,'E',0.95,3]] },
+  { code:'NJD', name:'Devils du New Jersey', div:'Métropolitaine', conf:'Est', color:'#ce1126', goal:'Coupe Stanley', core:[
+    ['Jack Hughes','C',25,93,'F',8.00,4],['Nico Hischier','C',27,89,'E',7.25,2,'C'],['Jesper Bratt','AD',28,89,'E',7.88,5],
+    ['Timo Meier','AG',30,86,'T6',8.80,5],['Luke Hughes','D',23,87,'F',7.50,5],['Dougie Hamilton','D',33,86,'T4',9.00,2],
+    ['Simon Nemec','D',22,83,'E',0.95,1],['Jacob Markstrom','G',36,86,'T4',6.00,1]
+  ]},
+  { code:'NYI', name:'Islanders de New York', div:'Métropolitaine', conf:'Est', color:'#00539b', goal:'Séries', core:[
+    ['Mathew Barzal','C',29,88,'E',9.15,5],['Bo Horvat','C',31,87,'E',8.50,5,'C'],['Matthew Schaefer','D',19,84,'F',0.95,3],
+    ['Alexander Romanov','D',26,83,'T4',4.50,4],['Ilya Sorokin','G',31,90,'E',8.25,6]
+  ]},
+  { code:'NYR', name:'Rangers de New York', div:'Métropolitaine', conf:'Est', color:'#0038a8', goal:'Coupe Stanley', core:[
+    ['Artemi Panarin','AG',34,92,'F',11.64,1],['Mika Zibanejad','C',33,86,'T6',8.50,4],['Vincent Trocheck','C',33,86,'T6',5.63,3],
+    ['Alexis Lafreniere','AD',25,86,'E',7.45,6],['Adam Fox','D',28,91,'F',9.50,3,'C'],['Igor Shesterkin','G',30,92,'F',11.50,7]
+  ]},
+  { code:'PHI', name:'Flyers de Philadelphie', div:'Métropolitaine', conf:'Est', color:'#f74902', goal:'Reconstruction', core:[
+    ['Matvei Michkov','AD',21,88,'F',0.95,2],['Travis Konecny','AD',29,88,'E',8.75,7,'C'],['Owen Tippett','AG',27,85,'T6',6.20,6],
+    ['Trevor Zegras','C',25,84,'T6',5.75,2],['Travis Sanheim','D',30,85,'T4',6.25,5],['Samuel Ersson','G',27,83,'T4',1.45,1]
+  ]},
+  { code:'PIT', name:'Penguins de Pittsburgh', div:'Métropolitaine', conf:'Est', color:'#fcb514', goal:'Séries', core:[
+    ['Sidney Crosby','C',39,90,'F',8.70,2,'C'],['Evgeni Malkin','C',40,84,'T6',6.10,1],['Bryan Rust','AD',34,84,'T6',5.13,2],
+    ['Rickard Rakell','AD',33,84,'T6',5.00,2],['Erik Karlsson','D',36,85,'T4',10.00,1],['Kris Letang','D',39,83,'T4',6.10,2],
+    ['Tristan Jarry','G',31,83,'T4',5.38,2]
+  ]},
+  { code:'WSH', name:'Capitals de Washington', div:'Métropolitaine', conf:'Est', color:'#c8102e', goal:'Séries', core:[
+    ['Alex Ovechkin','AG',41,85,'F',9.50,1,'C'],['Dylan Strome','C',29,86,'T6',5.00,2],['Pierre-Luc Dubois','C',28,85,'T6',8.50,5],
+    ['Tom Wilson','AD',32,85,'T6',6.50,5],['Ryan Leonard','AD',21,82,'E',0.95,3],['John Carlson','D',36,86,'T4',8.00,1],
+    ['Jakob Chychrun','D',28,86,'T4',8.00,6],['Logan Thompson','G',29,87,'E',5.85,5]
+  ]},
+  // CENTRALE
+  { code:'CHI', name:'Blackhawks de Chicago', div:'Centrale', conf:'Ouest', color:'#cf0a2c', goal:'Reconstruction', core:[
+    ['Connor Bedard','C',21,91,'F',10.50,6,'C'],['Frank Nazar','C',22,82,'E',0.95,2],['Teuvo Teravainen','AD',32,84,'T6',5.40,1],
+    ['Alex Vlasic','D',25,84,'T4',4.60,4],['Artyom Levshunov','D',20,82,'E',0.95,3],['Spencer Knight','G',25,84,'T4',4.50,2]
+  ]},
+  { code:'COL', name:'Avalanche du Colorado', div:'Centrale', conf:'Ouest', color:'#6f263d', goal:'Coupe Stanley', core:[
+    ['Nathan MacKinnon','C',31,96,'F',12.60,5,'C'],['Martin Necas','AD',27,88,'E',8.50,5],['Valeri Nichushkin','AD',31,87,'E',6.13,4],
+    ['Artturi Lehkonen','AG',31,84,'T6',4.50,1],['Cale Makar','D',28,96,'F',9.00,2],['Devon Toews','D',32,88,'E',7.25,5],
+    ['Mackenzie Blackwood','G',29,87,'E',5.25,4]
+  ]},
+  { code:'DAL', name:'Stars de Dallas', div:'Centrale', conf:'Ouest', color:'#006847', goal:'Coupe Stanley', core:[
+    ['Mikko Rantanen','AD',29,93,'F',12.00,7],['Jason Robertson','AG',27,90,'E',7.75,2],['Roope Hintz','C',29,89,'E',8.45,5],
+    ['Wyatt Johnston','C',23,88,'F',8.40,5],['Miro Heiskanen','D',27,92,'F',8.45,3,'C'],['Thomas Harley','D',25,87,'E',4.00,1],
+    ['Jake Oettinger','G',27,90,'E',8.25,7]
+  ]},
+  { code:'MIN', name:'Wild du Minnesota', div:'Centrale', conf:'Ouest', color:'#154734', goal:'Coupe Stanley', core:[
+    ['Kirill Kaprizov','AG',29,94,'F',13.50,7,'C'],['Matt Boldy','AD',25,89,'E',7.00,4],['Joel Eriksson Ek','C',29,87,'E',5.25,3],
+    ['Marco Rossi','C',25,84,'T6',5.00,4],['Brock Faber','D',24,88,'E',8.50,7],['Zeev Buium','D',20,82,'E',0.95,3],
+    ['Filip Gustavsson','G',28,87,'E',3.75,1]
+  ]},
+  { code:'NSH', name:'Predators de Nashville', div:'Centrale', conf:'Ouest', color:'#ffb81c', goal:'Séries', core:[
+    ['Filip Forsberg','AG',32,90,'E',8.50,4],['Steven Stamkos','C',36,85,'T6',8.00,2],['Jonathan Marchessault','AD',35,85,'T6',5.50,3],
+    ['Ryan O\'Reilly','C',35,84,'T6',4.50,1],['Roman Josi','D',36,89,'E',9.06,2,'C'],['Juuse Saros','G',31,89,'E',7.74,7]
+  ]},
+  { code:'STL', name:'Blues de St. Louis', div:'Centrale', conf:'Ouest', color:'#002f87', goal:'Séries', core:[
+    ['Robert Thomas','C',27,90,'E',8.13,5,'C'],['Jordan Kyrou','AD',28,87,'E',8.13,5],['Pavel Buchnevich','AG',31,86,'T6',8.00,5],
+    ['Dylan Holloway','AG',25,84,'T6',2.29,1],['Colton Parayko','D',33,86,'T4',6.50,4],['Philip Broberg','D',25,84,'T4',4.58,1],
+    ['Jordan Binnington','G',33,86,'T4',6.00,1]
+  ], ahl:[['Dalibor Dvorsky','C',21,78,'E',0.95,3]] },
+  { code:'UTA', name:'Mammoth de l\'Utah', div:'Centrale', conf:'Ouest', color:'#69b3e7', goal:'Séries', core:[
+    ['Clayton Keller','AD',28,89,'E',7.15,2,'C'],['Logan Cooley','C',22,87,'F',7.50,5],['Dylan Guenther','AD',23,87,'E',7.14,7],
+    ['Nick Schmaltz','C',30,84,'T6',5.85,1],['Mikhail Sergachev','D',28,87,'E',8.50,5],['Karel Vejmelka','G',30,85,'T4',4.75,4]
+  ], ahl:[['Tij Iginla','C',20,77,'E',0.95,3]] },
+  { code:'WPG', name:'Jets de Winnipeg', div:'Centrale', conf:'Ouest', color:'#041e42', goal:'Coupe Stanley', core:[
+    ['Kyle Connor','AG',29,91,'E',9.50,6],['Mark Scheifele','C',33,89,'E',8.50,5,'C'],['Gabriel Vilardi','AD',27,86,'T6',6.50,5],
+    ['Cole Perfetti','AG',24,84,'T6',3.25,1],['Josh Morrissey','D',31,90,'E',6.25,2],['Connor Hellebuyck','G',33,93,'F',8.50,5]
+  ]},
+  // PACIFIQUE
+  { code:'ANA', name:'Ducks d\'Anaheim', div:'Pacifique', conf:'Ouest', color:'#f47a38', goal:'Reconstruction', core:[
+    ['Leo Carlsson','C',21,88,'F',0.95,1],['Mason McTavish','C',23,86,'E',6.00,5,'C'],['Cutter Gauthier','AG',22,85,'E',0.95,2],
+    ['Troy Terry','AD',29,85,'T6',7.00,4],['Beckett Sennecke','AD',20,81,'E',0.95,3],['Pavel Mintyukov','D',22,84,'E',0.95,1],
+    ['Lukas Dostal','G',26,86,'E',5.50,4]
+  ]},
+  { code:'CGY', name:'Flames de Calgary', div:'Pacifique', conf:'Ouest', color:'#c8102e', goal:'Reconstruction', core:[
+    ['Nazem Kadri','C',36,85,'T6',7.00,3],['Jonathan Huberdeau','AG',33,84,'T6',10.50,5],['Matt Coronato','AD',23,83,'T6',3.50,3],
+    ['MacKenzie Weegar','D',32,87,'E',6.25,5,'C'],['Rasmus Andersson','D',29,85,'T4',4.55,1],['Zayne Parekh','D',20,82,'F',0.95,3],
+    ['Dustin Wolf','G',25,87,'E',4.50,4]
+  ]},
+  { code:'EDM', name:'Oilers d\'Edmonton', div:'Pacifique', conf:'Ouest', color:'#ff4c00', goal:'Coupe Stanley', core:[
+    ['Connor McDavid','C',29,97,'F',15.00,6,'C'],['Leon Draisaitl','C',31,95,'F',14.00,7],['Zach Hyman','AG',34,86,'T6',5.50,2],
+    ['Ryan Nugent-Hopkins','C',33,85,'T6',5.13,3],['Evan Bouchard','D',27,89,'E',10.00,6],['Mattias Ekholm','D',36,85,'T4',6.00,1],
+    ['Darnell Nurse','D',31,84,'T4',9.25,4],['Stuart Skinner','G',27,85,'T4',4.50,3]
+  ]},
+  { code:'LAK', name:'Kings de Los Angeles', div:'Pacifique', conf:'Ouest', color:'#555555', goal:'Séries', core:[
+    ['Adrian Kempe','AD',30,89,'E',8.50,6],['Kevin Fiala','AG',30,87,'E',7.88,3],['Quinton Byfield','C',24,87,'E',6.25,3],
+    ['Anze Kopitar','C',39,85,'T6',7.00,1,'C'],['Drew Doughty','D',36,86,'T4',11.00,1],['Brandt Clarke','D',23,85,'E',4.50,4],
+    ['Darcy Kuemper','G',36,85,'T4',5.25,1]
+  ]},
+  { code:'SEA', name:'Kraken de Seattle', div:'Pacifique', conf:'Ouest', color:'#001628', goal:'Séries', core:[
+    ['Matty Beniers','C',23,86,'E',7.14,5,'C'],['Jared McCann','AG',30,86,'T6',5.00,1],['Shane Wright','C',22,84,'E',0.95,2],
+    ['Kaapo Kakko','AD',25,83,'T6',3.50,2],['Vince Dunn','D',29,86,'T4',7.35,1],['Brandon Montour','D',32,86,'T4',7.14,5],
+    ['Joey Daccord','G',30,86,'T4',5.00,4]
+  ]},
+  { code:'SJS', name:'Sharks de San Jose', div:'Pacifique', conf:'Ouest', color:'#006d75', goal:'Reconstruction', core:[
+    ['Macklin Celebrini','C',20,90,'F',0.95,2,'C'],['Will Smith','C',21,85,'E',0.95,2],['William Eklund','AG',24,85,'E',5.50,5],
+    ['Tyler Toffoli','AD',34,84,'T6',6.00,2],['Michael Misa','C',19,82,'F',0.95,3],['Sam Dickinson','D',20,82,'E',0.95,3],
+    ['Yaroslav Askarov','G',24,85,'E',2.00,2]
+  ]},
+  { code:'VAN', name:'Canucks de Vancouver', div:'Pacifique', conf:'Ouest', color:'#00205b', goal:'Coupe Stanley', core:[
+    ['Elias Pettersson','C',27,90,'F',11.60,6],['Brock Boeser','AD',29,86,'T6',7.50,5],['Jake DeBrusk','AG',30,84,'T6',5.50,5],
+    ['Conor Garland','AD',30,84,'T6',4.95,1],['Quinn Hughes','D',27,95,'F',12.00,6,'C'],['Filip Hronek','D',28,86,'T4',7.25,6],
+    ['Thatcher Demko','G',30,88,'E',5.00,1]
+  ]},
+  { code:'VGK', name:'Golden Knights de Vegas', div:'Pacifique', conf:'Ouest', color:'#b4975a', goal:'Coupe Stanley', core:[
+    ['Jack Eichel','C',30,92,'F',10.00,1],['Mark Stone','AD',34,89,'E',9.50,1,'C'],['Tomas Hertl','C',32,86,'T6',6.75,4],
+    ['William Karlsson','C',33,85,'T6',5.90,1],['Shea Theodore','D',31,88,'E',7.43,6],['Noah Hanifin','D',29,87,'E',7.35,6],
+    ['Adin Hill','G',30,86,'T4',6.25,5]
+  ]}
+];
+
+const EXPANSION_PRESETS = [
+  { code:'QUE', name:'Nordiques de Québec', div:'Atlantique', conf:'Est', color:'#005eb8' },
+  { code:'HOU', name:'Aeros de Houston', div:'Centrale', conf:'Ouest', color:'#0f294a' },
+  { code:'ATL', name:'Firebirds d\'Atlanta', div:'Métropolitaine', conf:'Est', color:'#c2410c' },
+  { code:'HFD', name:'Whalers de Hartford', div:'Atlantique', conf:'Est', color:'#065f46' },
+  { code:'KCS', name:'Scouts de Kansas City', div:'Centrale', conf:'Ouest', color:'#1d4ed8' }
+];
+
+const COACH_POOL = [
+  { name:'Martin St-Louis', off:'A', def:'B', teach:'A', sal:3.5 },
+  { name:'Jon Cooper', off:'A', def:'A', teach:'A', sal:5.5 },
+  { name:'Paul Maurice', off:'A', def:'A', teach:'B', sal:5.0 },
+  { name:'Rod Brind\'Amour', off:'B', def:'A', teach:'A', sal:4.8 },
+  { name:'Patrick Roy', off:'B', def:'B', teach:'A', sal:3.8 },
+  { name:'Joel Quenneville', off:'A', def:'A', teach:'C', sal:4.5 },
+  { name:'Jared Bednar', off:'A', def:'B', teach:'B', sal:4.2 },
+  { name:'Bruce Cassidy', off:'B', def:'A', teach:'B', sal:4.4 },
+  { name:'Guy Boucher', off:'C', def:'A', teach:'B', sal:2.5 },
+  { name:'Pascal Vincent', off:'B', def:'B', teach:'A', sal:2.2 }
+];
+
+const FIRST_NAMES = ['Alex','Lucas','Mathieu','Gabriel','Noah','Liam','Ethan','Samuel','Nathan','Jacob','Logan','Owen','Dylan','Caleb','Maxime','Antoine','Félix','Olivier','Julien','Émile','Victor','Mikhail','Nikita','Elias','Filip','Rasmus','Kasper','Oskar','Aatu','Jiri'];
+const LAST_NAMES = ['Bouchard','Gagnon','Tremblay','Roy','Côté','Lavoie','Morin','Bélanger','Pelletier','Bergeron','Smith','Johnson','Miller','Brown','Wilson','Anderson','Taylor','Thomas','Moore','Martin','Lindqvist','Karlsson','Eriksson','Petrov','Ivanov','Novak','Kral','Maki','Salo','Virtanen'];
+
+/* ============================================================================
+ * 3. ÉTAT DU JEU & UTILITAIRES
+ * ============================================================================ */
+let state = null;
+let ui = {
+  tab: 'sim',
+  teamSub: 'lines',
+  leagueSub: 'standings',
+  standingsView: 'div',
+  swapSelected: null,
+  tradePartner: null,
+  tradeGive: [],
+  tradeGet: [],
+  tradeRetain: false,
+  liveGame: null,
+  expansionDraft: null
+};
+
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+function uid(prefix = 'p') { return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`; }
+
+function assignStyle(pos) {
+  if (pos === 'G') return 'HYB';
+  if (pos === 'D') return ['DO','DD','DC'][randInt(0,2)];
+  return ['FT','FR','AT','PB'][randInt(0,3)];
+}
+
+function styleBadge(st) {
+  const map = { FT:'bg-sky-500/20 text-sky-300', FR:'bg-rose-500/20 text-rose-300', AT:'bg-emerald-500/20 text-emerald-300', PB:'bg-amber-500/20 text-amber-300', DO:'bg-purple-500/20 text-purple-300', DD:'bg-indigo-500/20 text-indigo-300', DC:'bg-teal-500/20 text-teal-300', HYB:'bg-slate-700 text-slate-200' };
+  return `<span class="px-1.5 py-0.5 rounded text-[9px] font-black ${map[st] || 'bg-slate-800 text-slate-300'}">${st || 'AT'}</span>`;
+}
+
+function potBadge(pot) {
+  const map = { F:['Franchise','bg-amber-400 text-slate-950'], E:['Élite','bg-sky-400 text-slate-950'], T6:['Top 6','bg-emerald-500/25 text-emerald-300'], T4:['Top 4','bg-emerald-500/25 text-emerald-300'], T9:['Top 9','bg-slate-700 text-slate-300'] };
+  const [lbl, cls] = map[pot] || ['Prof.','bg-slate-800 text-slate-400'];
+  return `<span class="px-1.5 py-0.5 rounded text-[9px] font-black ${cls}">${lbl}</span>`;
+}
+
+function showToast(msg, type = 'info') {
+  const box = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  const cls = type === 'success' ? 'bg-emerald-500 text-slate-950' : type === 'error' ? 'bg-rose-500 text-white' : 'bg-sky-400 text-slate-950';
+  el.className = `${cls} px-4 py-2.5 rounded-xl font-extrabold text-xs shadow-xl animate-fade-up max-w-md text-center`;
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 250); }, 2800);
+}
+
+function openModal(html) {
+  document.getElementById('modal-content').innerHTML = html;
+  document.getElementById('modal-backdrop').classList.remove('hidden');
+}
+
+function closeModal() {
+  document.getElementById('modal-backdrop').classList.add('hidden');
+  document.getElementById('modal-content').innerHTML = '';
+}
+
+function makePlayer(name, pos, age, ovr, pot, aav, yrs, leader = null) {
+  return {
+    id: uid('pl'), name, pos, style: assignStyle(pos), age, ovr, pot,
+    aav: Number(aav.toFixed(2)), yrs, leader,
+    morale: randInt(72, 92), nmc: ovr >= 88 && age >= 27, onBlock: false,
+    injury: null, photoUrl: '',
+    gp:0, g:0, a:0, pts:0, sv:0, sa:0, w:0,
+    poG:0, poA:0, poPts:0, poW:0,
+    ahlGp:0, ahlG:0, ahlA:0, ahlPts:0, ahlW:0, ahlSv:0, ahlSa:0,
+    career: [], trophies: []
+  };
+}
+
+function genFillerPlayer(pos, minOvr = 75, maxOvr = 81, isAhl = false) {
+  const name = `${FIRST_NAMES[randInt(0, FIRST_NAMES.length - 1)]} ${LAST_NAMES[randInt(0, LAST_NAMES.length - 1)]}`;
+  const age = isAhl ? randInt(19, 23) : randInt(23, 33);
+  const ovr = randInt(minOvr, maxOvr);
+  const pot = isAhl ? (ovr >= 76 ? 'T6' : 'T9') : 'T9';
+  const aav = isAhl ? 0.90 : Number((0.95 + Math.max(0, ovr - 75) * 0.45).toFixed(2));
+  return makePlayer(name, pos, age, ovr, pot, aav, randInt(1, 3));
+}
+
+function createTeamFromMeta(meta) {
+  const roster = (meta.core || []).map(c => makePlayer(c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7] || null));
+  // Compléter à 12 F, 6 D, 2 G
+  const countPos = fn => roster.filter(fn).length;
+  const fPos = ['C','AG','AD'];
+  while (countPos(p => p.pos !== 'D' && p.pos !== 'G') < 12) roster.push(genFillerPlayer(fPos[randInt(0,2)], 76, 81));
+  while (countPos(p => p.pos === 'D') < 6) roster.push(genFillerPlayer('D', 76, 81));
+  while (countPos(p => p.pos === 'G') < 2) roster.push(genFillerPlayer('G', 78, 82));
+
+  const ahl = (meta.ahl || []).map(c => makePlayer(c[0], c[1], c[2], c[3], c[4], c[5], c[6]));
+  while (ahl.length < 6) ahl.push(genFillerPlayer(['C','AG','AD','D','G'][randInt(0,4)], 71, 77, true));
+
+  const picks = [];
+  for (let y = 2027; y <= 2029; y++) {
+    for (let r = 1; r <= 3; r++) picks.push({ id: uid('pk'), year: y, round: r, orig: meta.code });
+  }
+
+  return {
+    code: meta.code, short: meta.code, name: meta.name, div: meta.div, conf: meta.conf, color: meta.color,
+    goal: meta.goal || 'Séries', ownerTrust: 75,
+    coach: { ...COACH_POOL[randInt(0, COACH_POOL.length - 1)] },
+    w: 0, l: 0, otl: 0, gf: 0, ga: 0, last10: [],
+    roster, ahl, picks, buyoutCap: 0, retainedCap: 0
+  };
+}
+
+function generateDraftClass(year) {
+  const list = [];
+  for (let i = 1; i <= 60; i++) {
+    const pos = i % 9 === 0 ? 'G' : (i % 3 === 0 ? 'D' : ['C','AG','AD'][randInt(0,2)]);
+    const name = `${FIRST_NAMES[randInt(0, FIRST_NAMES.length - 1)]} ${LAST_NAMES[randInt(0, LAST_NAMES.length - 1)]}`;
+    const ovr = i <= 3 ? randInt(79, 83) : i <= 15 ? randInt(74, 78) : i <= 32 ? randInt(69, 74) : randInt(64, 70);
+    const pot = i <= 2 ? 'F' : i <= 12 ? 'E' : i <= 32 ? 'T6' : 'T9';
+    list.push({
+      id: uid('dr'), name, pos, style: assignStyle(pos), age: 18, ovr, pot,
+      rank: i, league: ['LHJMQ','OHL','WHL','NCAA','SHL','KHL'][randInt(0,5)],
+      draftedBy: null
+    });
+  }
+  return list;
+}
+
+function generateFreeAgents() {
+  const fas = [];
+  for (let i = 0; i < 35; i++) {
+    const pos = i % 7 === 0 ? 'G' : (i % 3 === 0 ? 'D' : ['C','AG','AD'][randInt(0,2)]);
+    fas.push(genFillerPlayer(pos, 74, 83, false));
+  }
+  return fas.sort((a, b) => b.ovr - a.ovr);
+}
+
+function generateSchedule(teamCodes) {
+  const games = [];
+  const counts = {};
+  teamCodes.forEach(c => counts[c] = 0);
+  let day = 1;
+  // Générer 82 matchs par équipe répartis sur ~180 jours
+  for (let round = 0; round < 82; round++) {
+    const shuffled = [...teamCodes].sort(() => Math.random() - 0.5);
+    for (let i = 0; i < shuffled.length - 1; i += 2) {
+      const h = shuffled[i], a = shuffled[i + 1];
+      games.push({ id: uid('g'), day: Math.min(180, Math.floor(round * 2.15) + 1), home: h, away: a, played: false, hScore: 0, aScore: 0, ot: false });
+      counts[h]++; counts[a]++;
+    }
+  }
+  return games.sort((a, b) => a.day - b.day);
+}
+
+function startNewFranchise(teamCode, expansionPreset = null) {
+  const teams = {};
+  TEAM_META.forEach(m => { teams[m.code] = createTeamFromMeta(m); });
+
+  if (expansionPreset) {
+    const expTeam = createTeamFromMeta({ ...expansionPreset, goal: 'Reconstruction', core: [], ahl: [] });
+    expTeam.roster = [];
+    teams[expansionPreset.code] = expTeam;
+    state = {
+      seasonYear: 2026, day: 1, phase: 'REGULAR', userTeam: expansionPreset.code,
+      teams, schedule: [], freeAgents: generateFreeAgents(), waivers: [],
+      draftClass: generateDraftClass(2027), playoffs: null, offseasonStep: null,
+      inbox: [{ id: uid('in'), title: `Bienvenue à ${expansionPreset.name} !`, body: 'Complétez votre repêchage d\'expansion pour bâtir votre alignement inaugural.', read: false }],
+      transactions: [], hof: [], cupWinners: []
+    };
+    openExpansionDraftModal();
+    return;
+  }
+
+  const codes = Object.keys(teams);
+  state = {
+    seasonYear: 2026, day: 1, phase: 'REGULAR', userTeam: teamCode,
+    teams, schedule: generateSchedule(codes), freeAgents: generateFreeAgents(), waivers: [],
+    draftClass: generateDraftClass(2027), playoffs: null, offseasonStep: null,
+    inbox: [{ id: uid('in'), title: `Nouveau DG : ${teams[teamCode].name}`, body: `Le propriétaire vise : ${teams[teamCode].goal}. Bonne saison 2026-2027 !`, read: false }],
+    transactions: [], hof: [], cupWinners: []
+  };
+  saveToLocal();
+  ui.tab = 'sim';
+  renderAll();
+  showToast(`Bienvenue à la barre des ${teams[teamCode].name} !`, 'success');
+}
+
+/* ============================================================================
+ * 4. REPÊCHAGE D'EXPANSION RAPIDE
+ * ============================================================================ */
+function openExpansionDraftModal() {
+  const pool = [];
+  Object.values(state.teams).forEach(t => {
+    if (t.code === state.userTeam) return;
+    const sorted = [...t.roster].sort((a, b) => b.ovr - a.ovr);
+    // Les équipes protègent leurs 7 meilleurs joueurs; on expose les 2 suivants
+    const exposed = sorted.slice(7, 10);
+    exposed.forEach(p => pool.push({ player: p, from: t.code }));
+  });
+  pool.sort((a, b) => b.player.ovr - a.player.ovr);
+  ui.expansionDraft = { pool, picked: [] };
+  renderExpansionDraftModal();
+}
+
+function renderExpansionDraftModal() {
+  const ed = ui.expansionDraft;
+  const uTeam = state.teams[state.userTeam];
+  const fCount = ed.picked.filter(x => x.player.pos !== 'D' && x.player.pos !== 'G').length;
+  const dCount = ed.picked.filter(x => x.player.pos === 'D').length;
+  const gCount = ed.picked.filter(x => x.player.pos === 'G').length;
+
+  openModal(`
+    <div class="flex items-center justify-between mb-3">
+      <div class="flex items-center gap-2">
+        ${teamLogoHtml(uTeam, 'w-9 h-9')}
+        <div>
+          <h3 class="font-black text-base text-white">Repêchage d'Expansion</h3>
+          <p class="text-[11px] text-slate-400">Choisissez 20 joueurs (${ed.picked.length}/20) • ${fCount}A / ${dCount}D / ${gCount}G</p>
+        </div>
+      </div>
+      <button onclick="autoFinishExpansionDraft()" class="px-3 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-black text-xs active:scale-95">⚡ Auto-Compléter</button>
+    </div>
+    <div class="space-y-1.5 max-h-[60vh] overflow-y-auto pr-1">
+      ${ed.pool.slice(0, 60).map((item, idx) => `
+        <div class="flex items-center justify-between bg-slate-950/90 border border-slate-800 rounded-xl p-2">
+          <div class="flex items-center gap-2 min-w-0">
+            ${playerAvatarHtml(item.player, state.teams[item.from], 'w-8 h-8')}
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">${item.player.name} <span class="text-slate-400">(${item.from})</span></div>
+              <div class="text-[10px] text-slate-400">${item.player.pos} • ${item.player.age} ans • ${item.player.aav} M$</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-xs font-black text-sky-400">${item.player.ovr}</span>
+            <button onclick="pickExpansionPlayer(${idx})" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black text-[10px]">Choisir</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `);
+}
+
+function pickExpansionPlayer(idx) {
+  const ed = ui.expansionDraft;
+  const item = ed.pool[idx];
+  if (!item) return;
+  const fromTeam = state.teams[item.from];
+  fromTeam.roster = fromTeam.roster.filter(p => p.id !== item.player.id);
+  fromTeam.roster.push(genFillerPlayer(item.player.pos, 74, 78));
+  ed.picked.push(item);
+  // Retirer les autres joueurs exposés de la même équipe
+  ed.pool = ed.pool.filter(x => x.from !== item.from);
+  if (ed.picked.length >= 20) finalizeExpansionDraft();
+  else renderExpansionDraftModal();
+}
+
+function autoFinishExpansionDraft() {
+  const ed = ui.expansionDraft;
+  while (ed.picked.length < 20 && ed.pool.length > 0) {
+    const fCount = ed.picked.filter(x => x.player.pos !== 'D' && x.player.pos !== 'G').length;
+    const dCount = ed.picked.filter(x => x.player.pos === 'D').length;
+    const gCount = ed.picked.filter(x => x.player.pos === 'G').length;
+    let idx = ed.pool.findIndex(x => (gCount < 2 && x.player.pos === 'G') || (dCount < 6 && x.player.pos === 'D') || (fCount < 12 && x.player.pos !== 'D' && x.player.pos !== 'G'));
+    if (idx === -1) idx = 0;
+    const item = ed.pool[idx];
+    const fromTeam = state.teams[item.from];
+    fromTeam.roster = fromTeam.roster.filter(p => p.id !== item.player.id);
+    fromTeam.roster.push(genFillerPlayer(item.player.pos, 74, 78));
+    ed.picked.push(item);
+    ed.pool = ed.pool.filter(x => x.from !== item.from);
+  }
+  finalizeExpansionDraft();
+}
+
+function finalizeExpansionDraft() {
+  const uTeam = state.teams[state.userTeam];
+  uTeam.roster = ui.expansionDraft.picked.map(x => x.player);
+  if (uTeam.roster.length > 0) uTeam.roster[0].leader = 'C';
+  state.schedule = generateSchedule(Object.keys(state.teams));
+  ui.expansionDraft = null;
+  closeModal();
+  saveToLocal();
+  ui.tab = 'sim';
+  renderAll();
+  showToast(`🏒 ${uTeam.name} prêts pour leur saison inaugurale !`, 'success');
+}
+
+/* ============================================================================
+ * 5. MOTEUR DE SIMULATION (SAISON, AHL, BLESSURES, BALLOTTAGE, MATCH EN DIRECT)
+ * ============================================================================ */
+function getTeamCap(team) {
+  const rosterCap = team.roster.reduce((s, p) => s + (p.aav || 0), 0);
+  return Number((rosterCap + (team.buyoutCap || 0) + (team.retainedCap || 0)).toFixed(2));
+}
+
+function getTeamStrength(team) {
+  const healthy = team.roster.filter(p => !p.injury);
+  if (!healthy.length) return 75;
+  const avgOvr = healthy.reduce((s, p) => s + p.ovr, 0) / healthy.length;
+  const avgMorale = healthy.reduce((s, p) => s + (p.morale || 80), 0) / healthy.length;
+  const coachBonus = (team.coach?.off === 'A' ? 1.2 : 0.4) + (team.coach?.def === 'A' ? 1.2 : 0.4);
+  return avgOvr + (avgMorale - 75) * 0.05 + coachBonus;
+}
+
+function getTeamForm(team) {
+  const l10 = team.last10 || [];
+  const w = l10.filter(x => x === 'V').length;
+  const l = l10.filter(x => x === 'D').length;
+  const otl = l10.filter(x => x === 'DP').length;
+  let streak = 0, type = l10[l10.length - 1] || '-';
+  for (let i = l10.length - 1; i >= 0; i--) {
+    if (l10[i] === type) streak++;
+    else break;
+  }
+  return { l10Text: `${w}-${l}-${otl}`, streakText: streak ? `${streak}${type}` : '-' };
+}
+
+function recordGameResult(hTeam, aTeam, hScore, aScore, ot, isPlayoff = false) {
+  if (!isPlayoff) {
+    hTeam.gf += hScore; hTeam.ga += aScore;
+    aTeam.gf += aScore; aTeam.ga += hScore;
+    if (hScore > aScore) {
+      hTeam.w++; hTeam.last10.push('V');
+      if (ot) { aTeam.otl++; aTeam.last10.push('DP'); } else { aTeam.l++; aTeam.last10.push('D'); }
+    } else {
+      aTeam.w++; aTeam.last10.push('V');
+      if (ot) { hTeam.otl++; hTeam.last10.push('DP'); } else { hTeam.l++; hTeam.last10.push('D'); }
+    }
+    if (hTeam.last10.length > 10) hTeam.last10.shift();
+    if (aTeam.last10.length > 10) aTeam.last10.shift();
+  }
+  // Distribuer les stats individuelles
+  [[hTeam, hScore, aScore, hScore > aScore], [aTeam, aScore, hScore, aScore > hScore]].forEach(([team, gf, ga, won]) => {
+    const skaters = team.roster.filter(p => p.pos !== 'G' && !p.injury);
+    const goalies = team.roster.filter(p => p.pos === 'G' && !p.injury);
+    const g = goalies[0] || team.roster.find(p => p.pos === 'G');
+    skaters.forEach(p => { if (!isPlayoff) p.gp++; });
+    if (g) {
+      const shots = Math.max(ga + 15, randInt(22, 38));
+      if (!isPlayoff) { g.gp++; g.sa += shots; g.sv += (shots - ga); if (won) g.w++; }
+      else if (won) { g.poW = (g.poW || 0) + 1; }
+    }
+    for (let i = 0; i < gf; i++) {
+      if (!skaters.length) break;
+      const scorer = pickWeightedPlayer(skaters);
+      const a1 = pickWeightedPlayer(skaters.filter(x => x.id !== scorer.id));
+      const a2 = Math.random() < 0.72 ? pickWeightedPlayer(skaters.filter(x => x.id !== scorer.id && x.id !== a1?.id)) : null;
+      if (!isPlayoff) {
+        scorer.g++; scorer.pts++;
+        if (a1) { a1.a++; a1.pts++; }
+        if (a2) { a2.a++; a2.pts++; }
+      } else {
+        scorer.poG = (scorer.poG || 0) + 1; scorer.poPts = (scorer.poPts || 0) + 1;
+        if (a1) { a1.poA = (a1.poA || 0) + 1; a1.poPts = (a1.poPts || 0) + 1; }
+        if (a2) { a2.poA = (a2.poA || 0) + 1; a2.poPts = (a2.poPts || 0) + 1; }
+      }
+    }
+  });
+}
+
+function pickWeightedPlayer(list) {
+  if (!list.length) return null;
+  const weights = list.map(p => Math.pow(Math.max(1, p.ovr - 70), 2) * (p.pos === 'D' ? 0.45 : 1));
+  const total = weights.reduce((a, b) => a + b, 0);
+  let r = Math.random() * total;
+  for (let i = 0; i < list.length; i++) {
+    r -= weights[i];
+    if (r <= 0) return list[i];
+  }
+  return list[0];
+}
+
+function simSingleGame(game) {
+  const hTeam = state.teams[game.home];
+  const aTeam = state.teams[game.away];
+  const hStr = getTeamStrength(hTeam) + 1.2;
+  const aStr = getTeamStrength(aTeam);
+  let hScore = Math.max(0, Math.round((Math.random() * 4.2) + (hStr - aStr) * 0.08));
+  let aScore = Math.max(0, Math.round((Math.random() * 4.2) + (aStr - hStr) * 0.08));
+  let ot = false;
+  if (hScore === aScore) {
+    ot = true;
+    if (Math.random() < 0.5 + (hStr - aStr) * 0.02) hScore++; else aScore++;
+  }
+  game.played = true; game.hScore = hScore; game.aScore = aScore; game.ot = ot;
+  recordGameResult(hTeam, aTeam, hScore, aScore, ot, false);
+}
+
+function simAhlDay() {
+  // Simuler les stats AHL pour tous les espoirs environ 1 jour sur 3
+  if (state.day % 3 !== 0) return;
+  Object.values(state.teams).forEach(t => {
+    (t.ahl || []).forEach(p => {
+      p.ahlGp = (p.ahlGp || 0) + 1;
+      if (p.pos === 'G') {
+        const sa = randInt(22, 34);
+        const ga = randInt(1, 4);
+        p.ahlSa = (p.ahlSa || 0) + sa;
+        p.ahlSv = (p.ahlSv || 0) + (sa - ga);
+        if (Math.random() < 0.52) p.ahlW = (p.ahlW || 0) + 1;
+      } else {
+        const gProb = (p.ovr - 65) * 0.025;
+        const aProb = (p.ovr - 65) * 0.04;
+        const g = Math.random() < gProb ? 1 : 0;
+        const a = Math.random() < aProb ? 1 : 0;
+        p.ahlG = (p.ahlG || 0) + g;
+        p.ahlA = (p.ahlA || 0) + a;
+        p.ahlPts = (p.ahlPts || 0) + g + a;
+      }
+    });
+  });
+}
+
+function processDailyEvents() {
+  // Guérison des blessures + nouvelles blessures rares
+  Object.values(state.teams).forEach(t => {
+    t.roster.forEach(p => {
+      if (p.injury) {
+        p.injury.days--;
+        if (p.injury.days <= 0) p.injury = null;
+      } else if (Math.random() < 0.0012) {
+        const days = randInt(4, 18);
+        const types = ['Haut du corps', 'Bas du corps', 'Entorse', 'Commotion'];
+        p.injury = { type: types[randInt(0, types.length - 1)], days };
+        if (t.code === state.userTeam) {
+          state.inbox.unshift({ id: uid('in'), title: `🏥 Blessure : ${p.name}`, body: `${p.name} est à l'écart pour ${days} jours (${p.injury.type}).`, read: false });
+        }
+      }
+    });
+  });
+  // Événement aléatoire : Ballottage ou offre d'échange IA
+  if (state.day % 14 === 0 && state.waivers.length < 3) {
+    const otherCodes = Object.keys(state.teams).filter(c => c !== state.userTeam);
+    const t = state.teams[otherCodes[randInt(0, otherCodes.length - 1)]];
+    const cand = t.roster.filter(p => p.ovr >= 76 && p.ovr <= 80 && !p.nmc)[0];
+    if (cand) {
+      state.waivers.push({ player: cand, from: t.code, expiresDay: state.day + 3 });
+      state.inbox.unshift({ id: uid('in'), title: `🚨 Ballottage : ${cand.name} (${cand.ovr})`, body: `${t.name} a soumis ${cand.name} (${cand.pos}, ${cand.aav} M$) au ballottage. Consultez Ligue → Agents Libres.`, read: false });
+    }
+  }
+  state.waivers = state.waivers.filter(w => w.expiresDay >= state.day);
+}
+
+function simDays(n) {
+  if (state.phase !== 'REGULAR') { showToast('La saison régulière est terminée.', 'info'); return; }
+  for (let i = 0; i < n; i++) {
+    const todaysGames = state.schedule.filter(g => !g.played && g.day <= state.day);
+    todaysGames.forEach(g => simSingleGame(g));
+    simAhlDay();
+    processDailyEvents();
+    state.day++;
+    const remaining = state.schedule.some(g => !g.played);
+    if (!remaining || state.day > 182) {
+      startPlayoffs();
+      break;
+    }
+  }
+  saveToLocal();
+  renderAll();
+}
+
+function simToTargetDay(targetDay) {
+  closeModal();
+  const diff = Math.max(1, targetDay - state.day);
+  simDays(diff);
+}
+
+/* ============================================================================
+ * 6. MATCH EN DIRECT (PÉRIODE PAR PÉRIODE + TACTIQUE)
+ * ============================================================================ */
+function startLiveGame(gameId, isPlayoff = false, seriesIdx = null) {
+  let hCode, aCode, gameRef = null;
+  if (isPlayoff) {
+    const s = state.playoffs.series[seriesIdx];
+    hCode = s.t1; aCode = s.t2;
+  } else {
+    gameRef = state.schedule.find(g => g.id === gameId);
+    if (!gameRef) return;
+    hCode = gameRef.home; aCode = gameRef.away;
+  }
+  ui.liveGame = {
+    gameId, isPlayoff, seriesIdx, home: hCode, away: aCode,
+    period: 0, hScore: 0, aScore: 0, hShots: 0, aShots: 0,
+    hPP: [0,0], aPP: [0,0], tactic: 'BAL', log: [], finished: false, ot: false
+  };
+  renderLiveGameModal();
+}
+
+function setLiveTactic(t) {
+  if (!ui.liveGame) return;
+  ui.liveGame.tactic = t;
+  renderLiveGameModal();
+}
+
+function simNextLivePeriod() {
+  const lg = ui.liveGame;
+  if (!lg || lg.finished) return;
+  lg.period++;
+  const hTeam = state.teams[lg.home];
+  const aTeam = state.teams[lg.away];
+  const isUserHome = lg.home === state.userTeam;
+  let hMod = 0, aMod = 0;
+  if (lg.tactic === 'OFF') { if (isUserHome) { hMod += 0.35; aMod += 0.2; } else { aMod += 0.35; hMod += 0.2; } }
+  if (lg.tactic === 'DEF') { if (isUserHome) { hMod -= 0.25; aMod -= 0.35; } else { aMod -= 0.25; hMod -= 0.35; } }
+
+  if (lg.period <= 3) {
+    const hs = randInt(7, 14) + (lg.tactic === 'OFF' && isUserHome ? 3 : 0);
+    const as = randInt(7, 14) + (lg.tactic === 'OFF' && !isUserHome ? 3 : 0);
+    lg.hShots += hs; lg.aShots += as;
+    const hGoals = Math.max(0, Math.round(Math.random() * 1.9 + hMod));
+    const aGoals = Math.max(0, Math.round(Math.random() * 1.9 + aMod));
+    for (let i = 0; i < hGoals; i++) {
+      lg.hScore++;
+      const sc = pickWeightedPlayer(hTeam.roster.filter(p => p.pos !== 'G')) || hTeam.roster[0];
+      lg.log.unshift(`P${lg.period} • 🚨 <b>${hTeam.short}</b> : But de ${sc.name} !`);
+    }
+    for (let i = 0; i < aGoals; i++) {
+      lg.aScore++;
+      const sc = pickWeightedPlayer(aTeam.roster.filter(p => p.pos !== 'G')) || aTeam.roster[0];
+      lg.log.unshift(`P${lg.period} • 🚨 <b>${aTeam.short}</b> : But de ${sc.name} !`);
+    }
+    if (lg.period === 3 && lg.hScore !== lg.aScore) finishLiveGame();
+  } else {
+    lg.ot = true;
+    const hWins = Math.random() < 0.5;
+    if (hWins) { lg.hScore++; lg.log.unshift(`PROL • 🔥 <b>${hTeam.short}</b> marque le but gagnant !`); }
+    else { lg.aScore++; lg.log.unshift(`PROL • 🔥 <b>${aTeam.short}</b> marque le but gagnant !`); }
+    finishLiveGame();
+  }
+  renderLiveGameModal();
+}
+
+function finishLiveGame() {
+  const lg = ui.liveGame;
+  lg.finished = true;
+  const hTeam = state.teams[lg.home];
+  const aTeam = state.teams[lg.away];
+  if (lg.isPlayoff) {
+    recordGameResult(hTeam, aTeam, lg.hScore, lg.aScore, lg.ot, true);
+    const s = state.playoffs.series[lg.seriesIdx];
+    if (lg.hScore > lg.aScore) s.w1++; else s.w2++;
+    checkPlayoffRoundComplete();
+  } else {
+    const g = state.schedule.find(x => x.id === lg.gameId);
+    if (g && !g.played) {
+      g.played = true; g.hScore = lg.hScore; g.aScore = lg.aScore; g.ot = lg.ot;
+      recordGameResult(hTeam, aTeam, lg.hScore, lg.aScore, lg.ot, false);
+      // Simuler les autres matchs de la même journée
+      state.schedule.filter(x => !x.played && x.day <= g.day).forEach(x => simSingleGame(x));
+      state.day = Math.max(state.day, g.day + 1);
+    }
+  }
+  saveToLocal();
+  renderAll();
+}
+
+function renderLiveGameModal() {
+  const lg = ui.liveGame;
+  const hTeam = state.teams[lg.home];
+  const aTeam = state.teams[lg.away];
+  openModal(`
+    <div class="flex items-center justify-between mb-3">
+      <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 text-[10px] font-black uppercase">📺 Match en Direct • ${lg.finished ? 'FINAL' : lg.period === 0 ? 'AVANT-MATCH' : lg.period <= 3 ? `PÉRIODE ${lg.period}` : 'PROLONGATION'}</span>
+      <button onclick="closeModal()" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-bold text-xs">✕</button>
+    </div>
+    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 mb-3">
+      <div class="grid grid-cols-3 items-center text-center">
+        <div>
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center p-1.5 mb-1">${teamLogoHtml(aTeam, 'w-11 h-11')}</div>
+          <div class="text-[11px] font-extrabold text-slate-300">${aTeam.short}</div>
+          <div class="text-3xl font-black ${lg.aScore > lg.hScore ? 'text-emerald-400' : 'text-white'}">${lg.aScore}</div>
+          <div class="text-[10px] text-slate-400">${lg.aShots} tirs</div>
+        </div>
+        <div class="text-xs font-black text-slate-500">VS</div>
+        <div>
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center p-1.5 mb-1">${teamLogoHtml(hTeam, 'w-11 h-11')}</div>
+          <div class="text-[11px] font-extrabold text-slate-300">${hTeam.short}</div>
+          <div class="text-3xl font-black ${lg.hScore > lg.aScore ? 'text-emerald-400' : 'text-white'}">${lg.hScore}</div>
+          <div class="text-[10px] text-slate-400">${lg.hShots} tirs</div>
+        </div>
+      </div>
+    </div>
+    ${!lg.finished ? `
+      <div class="grid grid-cols-3 gap-1.5 mb-3">
+        ${[['OFF','🔥 Offensif'],['BAL','⚖️ Équilibré'],['DEF','🛡️ Défensif']].map(([k,lbl]) => `
+          <button onclick="setLiveTactic('${k}')" class="py-2 rounded-xl text-[11px] font-black border ${lg.tactic === k ? 'bg-sky-500 text-slate-950 border-sky-400' : 'bg-slate-950 text-slate-300 border-slate-800'}">${lbl}</button>
+        `).join('')}
+      </div>
+      <button onclick="simNextLivePeriod()" class="w-full py-3 rounded-xl bg-emerald-500 text-slate-950 font-black text-sm active:scale-95 mb-3">
+        ▶ ${lg.period === 0 ? 'Lancer la 1re période' : lg.period < 3 ? `Simuler la ${lg.period + 1}e période` : 'Jouer la Prolongation'}
+      </button>
+    ` : `
+      <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-sky-500 text-slate-950 font-black text-sm mb-3">✓ Terminer et revenir</button>
+    `}
+    <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2.5 max-h-40 overflow-y-auto space-y-1 text-xs">
+      ${lg.log.length ? lg.log.map(l => `<div class="text-slate-300">${l}</div>`).join('') : '<div class="text-slate-500 text-center py-2">En attente de la mise au jeu...</div>'}
+    </div>
+  `);
+}
+
+/* ============================================================================
+ * 7. SÉRIES ÉLIMINATOIRES (16 ÉQUIPES) & INTERSAISON (TROPHÉES, REPÊCHAGE, UFA)
+ * ============================================================================ */
+function getSortedStandings(conf = null) {
+  return Object.values(state.teams)
+    .filter(t => !conf || t.conf === conf)
+    .sort((a, b) => ((b.w * 2 + b.otl) - (a.w * 2 + a.otl)) || (b.w - a.w) || ((b.gf - b.ga) - (a.gf - a.ga)));
+}
+
+function startPlayoffs() {
+  state.phase = 'PLAYOFFS';
+  const est = getSortedStandings('Est').slice(0, 8);
+  const ouest = getSortedStandings('Ouest').slice(0, 8);
+  const series = [
+    { conf:'Est', t1:est[0].code, t2:est[7].code, w1:0, w2:0 },
+    { conf:'Est', t1:est[1].code, t2:est[6].code, w1:0, w2:0 },
+    { conf:'Est', t1:est[2].code, t2:est[5].code, w1:0, w2:0 },
+    { conf:'Est', t1:est[3].code, t2:est[4].code, w1:0, w2:0 },
+    { conf:'Ouest', t1:ouest[0].code, t2:ouest[7].code, w1:0, w2:0 },
+    { conf:'Ouest', t1:ouest[1].code, t2:ouest[6].code, w1:0, w2:0 },
+    { conf:'Ouest', t1:ouest[2].code, t2:ouest[5].code, w1:0, w2:0 },
+    { conf:'Ouest', t1:ouest[3].code, t2:ouest[4].code, w1:0, w2:0 }
+  ];
+  state.playoffs = { round: 1, series, champion: null };
+  ui.tab = 'post';
+  showToast('🏆 Les Séries éliminatoires de la Coupe Stanley commencent !', 'success');
+}
+
+function simPlayoffGame() {
+  const po = state.playoffs;
+  if (!po || po.champion) return;
+  po.series.forEach(s => {
+    if (s.w1 >= 4 || s.w2 >= 4) return;
+    const t1 = state.teams[s.t1], t2 = state.teams[s.t2];
+    const s1 = getTeamStrength(t1), s2 = getTeamStrength(t2);
+    let g1 = Math.max(0, Math.round(Math.random() * 4 + (s1 - s2) * 0.08));
+    let g2 = Math.max(0, Math.round(Math.random() * 4 + (s2 - s1) * 0.08));
+    let ot = false;
+    if (g1 === g2) { ot = true; if (Math.random() < 0.5) g1++; else g2++; }
+    recordGameResult(t1, t2, g1, g2, ot, true);
+    if (g1 > g2) s.w1++; else s.w2++;
+  });
+  checkPlayoffRoundComplete();
+  saveToLocal();
+  renderAll();
+}
+
+function checkPlayoffRoundComplete() {
+  const po = state.playoffs;
+  if (!po.series.every(s => s.w1 >= 4 || s.w2 >= 4)) return;
+  const winners = po.series.map(s => ({ conf: s.conf, code: s.w1 >= 4 ? s.t1 : s.t2 }));
+  if (winners.length === 1) {
+    po.champion = winners[0].code;
+    state.cupWinners.unshift({ year: state.seasonYear + 1, team: po.champion });
+    showToast(`🏆 ${state.teams[po.champion].name} remportent la Coupe Stanley !`, 'success');
+    return;
+  }
+  const next = [];
+  for (let i = 0; i < winners.length; i += 2) {
+    next.push({ conf: winners[i].conf === winners[i+1].conf ? winners[i].conf : 'Finale', t1: winners[i].code, t2: winners[i+1].code, w1: 0, w2: 0 });
+  }
+  po.round++;
+  po.series = next;
+}
+
+function startOffseason() {
+  state.phase = 'OFFSEASON';
+  state.offseasonStep = 'AWARDS';
+  // Archiver la saison dans l'historique de carrière & trophées
+  const allSkaters = Object.values(state.teams).flatMap(t => t.roster.filter(p => p.pos !== 'G').map(p => ({ ...p, ref: p, team: t.code })));
+  const artRoss = allSkaters.sort((a, b) => b.pts - a.pts)[0];
+  if (artRoss) artRoss.ref.trophies.push(`Art Ross ${state.seasonYear + 1}`);
+  const rocket = allSkaters.sort((a, b) => b.g - a.g)[0];
+  if (rocket) rocket.ref.trophies.push(`Maurice-Richard ${state.seasonYear + 1}`);
+
+  // Retraites & Temple de la renommée
+  const retired = [];
+  Object.values(state.teams).forEach(t => {
+    t.roster.forEach(p => {
+      p.career.push({ year: `${state.seasonYear}-${String(state.seasonYear+1).slice(-2)}`, team: t.code, gp: p.gp, g: p.g, a: p.a, pts: p.pts, w: p.w, ovr: p.ovr });
+    });
+    t.roster = t.roster.filter(p => {
+      if (p.age >= 38 && Math.random() < 0.45) {
+        retired.push({ name: p.name, pos: p.pos, team: t.code, age: p.age, ovr: p.ovr, trophies: p.trophies.length });
+        if (p.ovr >= 84 || p.trophies.length > 0) state.hof.unshift({ name: p.name, pos: p.pos, team: t.code, year: state.seasonYear + 1, trophies: p.trophies });
+        return false;
+      }
+      return true;
+    });
+  });
+  state.lastAwards = { artRoss: artRoss?.name || '-', rocket: rocket?.name || '-', retired };
+  // Préparer l'ordre du repêchage
+  const order = getSortedStandings().reverse().map(t => t.code);
+  state.draftState = { pickNum: 1, order, log: [] };
+  saveToLocal();
+  renderAll();
+}
+
+function advanceOffseasonStep(nextStep) {
+  state.offseasonStep = nextStep;
+  if (nextStep === 'NEXT_SEASON') {
+    // Progression/Régression + nouvelle saison
+    state.seasonYear++;
+    state.day = 1;
+    state.phase = 'REGULAR';
+    state.playoffs = null;
+    state.offseasonStep = null;
+    Object.values(state.teams).forEach(t => {
+      const teachBonus = t.coach?.teach === 'A' ? 2 : t.coach?.teach === 'B' ? 1 : 0;
+      t.w = 0; t.l = 0; t.otl = 0; t.gf = 0; t.ga = 0; t.last10 = [];
+      [...t.roster, ...t.ahl].forEach(p => {
+        p.age++;
+        p.yrs = Math.max(0, (p.yrs || 1) - 1);
+        if (p.age <= 24) p.ovr = clamp(p.ovr + randInt(0, 2) + (p.pot === 'F' || p.pot === 'E' ? teachBonus : 0), 65, 98);
+        else if (p.age >= 33) p.ovr = clamp(p.ovr - randInt(0, 2), 68, 95);
+        p.gp = 0; p.g = 0; p.a = 0; p.pts = 0; p.sv = 0; p.sa = 0; p.w = 0;
+        p.poG = 0; p.poA = 0; p.poPts = 0; p.poW = 0;
+        p.ahlGp = 0; p.ahlG = 0; p.ahlA = 0; p.ahlPts = 0; p.ahlW = 0; p.ahlSv = 0; p.ahlSa = 0;
+        p.injury = null;
+      });
+      // Re-signer automatiquement les IA et libérer les expirés
+      if (t.code !== state.userTeam) {
+        t.roster.forEach(p => { if (p.yrs <= 0) { p.yrs = randInt(2, 5); p.aav = Number(Math.max(0.95, (p.ovr - 74) * 0.65).toFixed(2)); } });
+      }
+      t.picks.push({ id: uid('pk'), year: state.seasonYear + 3, round: 1, orig: t.code });
+    });
+    state.draftClass = generateDraftClass(state.seasonYear + 1);
+    state.freeAgents = generateFreeAgents();
+    state.schedule = generateSchedule(Object.keys(state.teams));
+    ui.tab = 'sim';
+    showToast(`🏒 Saison ${state.seasonYear}-${state.seasonYear + 1} lancée !`, 'success');
+  }
+  saveToLocal();
+  renderAll();
+}
+
+function draftPlayerUser(prospectId) {
+  const ds = state.draftState;
+  const p = state.draftClass.find(x => x.id === prospectId && !x.draftedBy);
+  if (!p) return;
+  p.draftedBy = state.userTeam;
+  const newPl = makePlayer(p.name, p.pos, 18, p.ovr, p.pot, 0.95, 3);
+  state.teams[state.userTeam].ahl.unshift(newPl);
+  ds.log.unshift(`#${ds.pickNum} ${state.userTeam} repêche ${p.name} (${p.pos}, ${p.ovr} OVR)`);
+  ds.pickNum++;
+  simDraftUntilUser();
+}
+
+function simDraftUntilUser() {
+  const ds = state.draftState;
+  const totalTeams = ds.order.length;
+  while (ds.pickNum <= totalTeams * 2) {
+    const teamCode = ds.order[(ds.pickNum - 1) % totalTeams];
+    if (teamCode === state.userTeam) break;
+    const best = state.draftClass.find(x => !x.draftedBy);
+    if (!best) break;
+    best.draftedBy = teamCode;
+    state.teams[teamCode].ahl.unshift(makePlayer(best.name, best.pos, 18, best.ovr, best.pot, 0.95, 3));
+    ds.log.unshift(`#${ds.pickNum} ${teamCode} repêche ${best.name} (${best.pos}, ${best.ovr})`);
+    ds.pickNum++;
+  }
+  saveToLocal();
+  renderAll();
+}
+
+/* ============================================================================
+ * 8. FICHE JOUEUR, ÉDITEUR, CRÉATEUR DE JOUEUR & TRANSACTIONS
+ * ============================================================================ */
+function findPlayerById(id) {
+  for (const t of Object.values(state.teams)) {
+    const r = t.roster.find(p => p.id === id);
+    if (r) return { player: r, team: t, location: 'LNH' };
+    const a = t.ahl.find(p => p.id === id);
+    if (a) return { player: a, team: t, location: 'AHL' };
+  }
+  const fa = state.freeAgents.find(p => p.id === id);
+  if (fa) return { player: fa, team: null, location: 'UFA' };
+  return null;
+}
+
+function openPlayerCard(playerId) {
+  const found = findPlayerById(playerId);
+  if (!found) return;
+  const { player: p, team, location } = found;
+  const isUser = team && team.code === state.userTeam;
+  const teamColor = team ? team.color : '#334155';
+  const curSv = p.sa > 0 ? (p.sv / p.sa).toFixed(3) : '.000';
+  const ahlSv = p.ahlSa > 0 ? (p.ahlSv / p.ahlSa).toFixed(3) : '.000';
+
+  openModal(`
+    <div class="rounded-xl p-3.5 mb-3" style="background: linear-gradient(135deg, ${teamColor}dd, #0f172a);">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="relative shrink-0">
+            ${playerAvatarHtml(p, team, 'w-16 h-16')}
+            ${team ? `<div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-slate-950 border border-slate-700 p-0.5 flex items-center justify-center">${teamLogoHtml(team, 'w-5 h-5')}</div>` : ''}
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1 flex-wrap mb-1">
+              <span class="px-1.5 py-0.5 rounded bg-black/40 text-[10px] font-black text-white">${team ? team.short : 'UFA'}</span>
+              <span class="px-1.5 py-0.5 rounded bg-black/30 text-[10px] font-bold text-slate-200">${location}</span>
+              ${p.leader ? `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-black">${p.leader}</span>` : ''}
+              ${p.nmc ? `<span class="px-1.5 py-0.5 rounded bg-indigo-500 text-white text-[10px] font-black">🔒 NMC</span>` : ''}
+              ${p.onBlock ? `<span class="px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-black">🏷️ Bloc</span>` : ''}
+            </div>
+            <h3 class="text-lg font-black text-white leading-tight truncate">${p.name}</h3>
+            <div class="flex items-center gap-1.5 mt-1 flex-wrap">
+              <span class="text-xs font-bold text-slate-200">${p.pos} • ${p.age} ans</span>
+              ${styleBadge(p.style)} ${potBadge(p.pot)}
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col items-end gap-1.5 shrink-0">
+          <div class="flex gap-1">
+            <button onclick="openEditPlayerModal('${p.id}')" class="w-7 h-7 rounded-lg bg-black/40 text-amber-300 font-bold text-xs">✏️</button>
+            <button onclick="closeModal()" class="w-7 h-7 rounded-lg bg-black/40 text-white font-bold text-xs">✕</button>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-slate-950 border-2 border-sky-400 flex flex-col items-center justify-center">
+            <span class="text-base font-black text-sky-400 leading-none">${p.ovr}</span>
+            <span class="text-[8px] font-bold text-slate-400">OVR</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-2 mb-3 text-center">
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-2">
+        <div class="text-[10px] text-slate-400">Contrat</div>
+        <div class="text-xs font-black text-emerald-400">${p.aav} M$</div>
+        <div class="text-[10px] text-slate-500">${p.yrs} an(s)</div>
+      </div>
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-2">
+        <div class="text-[10px] text-slate-400">Moral</div>
+        <div class="text-xs font-black text-sky-400">${p.morale || 80}%</div>
+      </div>
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-2">
+        <div class="text-[10px] text-slate-400">Saison (${location})</div>
+        <div class="text-xs font-black text-white">${p.pos === 'G' ? (location === 'AHL' ? `${p.ahlW}V • ${ahlSv}` : `${p.w}V • ${curSv}`) : (location === 'AHL' ? `${p.ahlPts} pts (${p.ahlGp}pj)` : `${p.g}B ${p.a}A ${p.pts}P`)}</div>
+      </div>
+    </div>
+
+    ${isUser && location === 'LNH' ? `
+      <div class="grid grid-cols-3 gap-1.5 mb-3">
+        <button onclick="toggleLeader('${p.id}','C')" class="py-2 rounded-xl bg-slate-950 border border-slate-800 text-[10px] font-black text-amber-300">${p.leader==='C'?'Retirer C':'Nommer C'}</button>
+        <button onclick="toggleLeader('${p.id}','A')" class="py-2 rounded-xl bg-slate-950 border border-slate-800 text-[10px] font-black text-slate-200">${p.leader==='A'?'Retirer A':'Nommer A'}</button>
+        <button onclick="toggleTradeBlock('${p.id}')" class="py-2 rounded-xl bg-slate-950 border border-slate-800 text-[10px] font-black text-sky-300">${p.onBlock?'Retirer Bloc':'🏷️ Bloc'}</button>
+      </div>
+    ` : ''}
+
+    ${p.trophies?.length ? `<div class="mb-3 flex flex-wrap gap-1">${p.trophies.map(t => `<span class="px-2 py-0.5 rounded-lg bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[10px] font-bold">🏆 ${t}</span>`).join('')}</div>` : ''}
+
+    <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+      <div class="text-[10px] font-black uppercase text-slate-400 mb-1.5">Historique de carrière</div>
+      ${p.career?.length ? `
+        <table class="w-full text-[11px]">
+          <thead class="text-slate-500 border-b border-slate-800"><tr><th class="text-left py-1">Saison</th><th>Éq.</th><th>PJ</th><th>${p.pos==='G'?'V':'B-A-P'}</th><th>OVR</th></tr></thead>
+          <tbody class="divide-y divide-slate-800/60">
+            ${p.career.map(c => `<tr><td class="py-1">${c.year}</td><td class="text-center">${c.team}</td><td class="text-center">${c.gp}</td><td class="text-center font-bold text-white">${p.pos==='G'?c.w:`${c.g}-${c.a}-${c.pts}`}</td><td class="text-center text-sky-400 font-bold">${c.ovr}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      ` : '<div class="text-xs text-slate-500">Première saison dans cette dynastie.</div>'}
+    </div>
+  `);
+}
+
+function toggleLeader(id, role) {
+  const uTeam = state.teams[state.userTeam];
+  const p = uTeam.roster.find(x => x.id === id);
+  if (!p) return;
+  if (p.leader === role) p.leader = null;
+  else {
+    if (role === 'C') uTeam.roster.forEach(x => { if (x.leader === 'C') x.leader = null; });
+    p.leader = role;
+  }
+  saveToLocal(); renderAll(); openPlayerCard(id);
+}
+
+function toggleTradeBlock(id) {
+  const uTeam = state.teams[state.userTeam];
+  const p = uTeam.roster.find(x => x.id === id);
+  if (!p) return;
+  p.onBlock = !p.onBlock;
+  saveToLocal(); renderAll(); openPlayerCard(id);
+}
+
+function openCreatePlayerModal() {
+  openModal(`
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-base font-black text-white">➕ Créer un Joueur</h3>
+      <button onclick="closeModal()" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-bold text-xs">✕</button>
+    </div>
+    <div class="space-y-3">
+      <input id="cp-name" type="text" placeholder="Nom complet (ex: Mario Lemieux)" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-bold" />
+      <div class="grid grid-cols-2 gap-2">
+        <select id="cp-pos" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-bold">
+          <option value="C">Centre (C)</option><option value="AG">Ailier Gauche (AG)</option><option value="AD">Ailier Droit (AD)</option><option value="D">Défenseur (D)</option><option value="G">Gardien (G)</option>
+        </select>
+        <select id="cp-pot" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-bold">
+          <option value="F">Potentiel Franchise</option><option value="E">Potentiel Élite</option><option value="T6">Top 6 / Top 4</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div><label class="text-[10px] text-slate-400 font-bold">Âge: <b id="cp-age-v" class="text-white">18</b></label><input id="cp-age" type="range" min="18" max="38" value="18" oninput="document.getElementById('cp-age-v').textContent=this.value" class="w-full accent-sky-400" /></div>
+        <div><label class="text-[10px] text-slate-400 font-bold">OVR: <b id="cp-ovr-v" class="text-sky-400">85</b></label><input id="cp-ovr" type="range" min="70" max="99" value="85" oninput="document.getElementById('cp-ovr-v').textContent=this.value" class="w-full accent-sky-400" /></div>
+      </div>
+      <select id="cp-dest" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-bold">
+        <option value="NHL">🏒 Mon alignement LNH (${state.teams[state.userTeam].short})</option>
+        <option value="AHL">🌱 Ma banque d'espoirs / AHL</option>
+        <option value="DRAFT">🎓 Cuvée du prochain Repêchage</option>
+      </select>
+      <input id="cp-photo" type="url" placeholder="Lien photo personnalisé (optionnel)" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
+      <button onclick="submitCustomPlayer()" class="w-full py-3 rounded-xl bg-sky-500 text-slate-950 font-black text-sm">✓ Créer et ajouter</button>
+    </div>
+  `);
+}
+
+function submitCustomPlayer() {
+  const name = (document.getElementById('cp-name').value || '').trim();
+  if (!name) { showToast('Entrez un nom.', 'error'); return; }
+  const pos = document.getElementById('cp-pos').value;
+  const pot = document.getElementById('cp-pot').value;
+  const age = Number(document.getElementById('cp-age').value);
+  const ovr = Number(document.getElementById('cp-ovr').value);
+  const dest = document.getElementById('cp-dest').value;
+  const photoUrl = (document.getElementById('cp-photo').value || '').trim();
+  const uTeam = state.teams[state.userTeam];
+
+  if (dest === 'DRAFT') {
+    state.draftClass.unshift({ id: uid('dr'), name, pos, style: assignStyle(pos), age: 18, ovr, pot, rank: 1, league: 'LHJMQ', draftedBy: null });
+    state.draftClass.forEach((x, i) => x.rank = i + 1);
+  } else {
+    const p = makePlayer(name, pos, age, ovr, pot, 0.95, 3);
+    p.photoUrl = photoUrl;
+    if (dest === 'NHL') uTeam.roster.unshift(p); else uTeam.ahl.unshift(p);
+  }
+  closeModal(); saveToLocal(); renderAll();
+  showToast(`✨ ${name} (${ovr} OVR) ajouté !`, 'success');
+}
+
+function openEditPlayerModal(id) {
+  const found = findPlayerById(id);
+  if (!found) return;
+  const p = found.player;
+  openModal(`
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-base font-black text-white">✏️ Éditer ${p.name}</h3>
+      <button onclick="openPlayerCard('${p.id}')" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-bold text-xs">✕</button>
+    </div>
+    <div class="space-y-3">
+      <div class="grid grid-cols-2 gap-2">
+        <div><label class="text-[10px] text-slate-400">OVR: <b id="ep-ovr-v" class="text-sky-400">${p.ovr}</b></label><input id="ep-ovr" type="range" min="65" max="99" value="${p.ovr}" oninput="document.getElementById('ep-ovr-v').textContent=this.value" class="w-full accent-sky-400" /></div>
+        <div><label class="text-[10px] text-slate-400">Âge: <b id="ep-age-v" class="text-white">${p.age}</b></label><input id="ep-age" type="range" min="18" max="44" value="${p.age}" oninput="document.getElementById('ep-age-v').textContent=this.value" class="w-full accent-sky-400" /></div>
+      </div>
+      <div><label class="text-[10px] text-slate-400">Salaire: <b id="ep-aav-v" class="text-emerald-400">${p.aav} M$</b></label><input id="ep-aav" type="range" min="0.75" max="16" step="0.05" value="${p.aav}" oninput="document.getElementById('ep-aav-v').textContent=Number(this.value).toFixed(2)+' M$'" class="w-full accent-emerald-400" /></div>
+      <input id="ep-photo" type="url" value="${p.photoUrl || ''}" placeholder="Lien photo (https://...)" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
+      <button onclick="submitEditPlayer('${p.id}')" class="w-full py-3 rounded-xl bg-amber-400 text-slate-950 font-black text-sm">💾 Enregistrer</button>
+    </div>
+  `);
+}
+
+function submitEditPlayer(id) {
+  const found = findPlayerById(id);
+  if (!found) return;
+  const p = found.player;
+  p.ovr = Number(document.getElementById('ep-ovr').value);
+  p.age = Number(document.getElementById('ep-age').value);
+  p.aav = Number(document.getElementById('ep-aav').value);
+  p.photoUrl = (document.getElementById('ep-photo').value || '').trim();
+  saveToLocal(); renderAll(); openPlayerCard(id);
+  showToast(`Fiche de ${p.name} modifiée.`, 'success');
+}
+
+/* ============================================================================
+ * 9. ÉCHANGES, CAP, AHL, COACH & SAUVEGARDE
+ * ============================================================================ */
+function assetValue(item) {
+  if (item.round) return item.round === 1 ? 65 : item.round === 2 ? 32 : 16;
+  const potB = item.pot === 'F' ? 35 : item.pot === 'E' ? 20 : 5;
+  const ageB = item.age <= 24 ? 15 : item.age >= 33 ? -15 : 0;
+  return Math.max(5, (item.ovr - 72) * 5 + potB + ageB);
+}
+
+function toggleTradeItem(side, id) {
+  const arr = side === 'give' ? ui.tradeGive : ui.tradeGet;
+  const idx = arr.indexOf(id);
+  if (idx >= 0) arr.splice(idx, 1); else if (arr.length < 5) arr.push(id);
+  renderAll();
+}
+
+function executeTrade() {
+  const uTeam = state.teams[state.userTeam];
+  const pTeam = state.teams[ui.tradePartner];
+  if (!pTeam || (!ui.tradeGive.length && !ui.tradeGet.length)) return;
+
+  const getAssets = (team, ids) => {
+    const pls = [...team.roster, ...team.ahl].filter(x => ids.includes(x.id));
+    const pks = team.picks.filter(x => ids.includes(x.id));
+    return { pls, pks, val: [...pls, ...pks].reduce((s, x) => s + assetValue(x), 0) };
+  };
+  const give = getAssets(uTeam, ui.tradeGive);
+  const get = getAssets(pTeam, ui.tradeGet);
+  const retainBonus = ui.tradeRetain ? 12 : 0;
+
+  if (give.val + retainBonus < get.val * 0.92) {
+    showToast(`${pTeam.short} refuse : la valeur offerte est insuffisante.`, 'error');
+    return;
+  }
+
+  // Appliquer l'échange
+  give.pls.forEach(p => {
+    if (ui.tradeRetain) { const r = Number((p.aav * 0.5).toFixed(2)); uTeam.retainedCap += r; p.aav = Number((p.aav - r).toFixed(2)); }
+    uTeam.roster = uTeam.roster.filter(x => x.id !== p.id);
+    uTeam.ahl = uTeam.ahl.filter(x => x.id !== p.id);
+    pTeam.roster.push(p);
+  });
+  get.pls.forEach(p => {
+    pTeam.roster = pTeam.roster.filter(x => x.id !== p.id);
+    pTeam.ahl = pTeam.ahl.filter(x => x.id !== p.id);
+    uTeam.roster.push(p);
+  });
+  give.pks.forEach(pk => { uTeam.picks = uTeam.picks.filter(x => x.id !== pk.id); pTeam.picks.push(pk); });
+  get.pks.forEach(pk => { pTeam.picks = pTeam.picks.filter(x => x.id !== pk.id); uTeam.picks.push(pk); });
+
+  state.transactions.unshift({
+    season: `${state.seasonYear}-${String(state.seasonYear+1).slice(-2)}`,
+    t1: uTeam.short, t2: pTeam.short,
+    give: [...give.pls.map(x => x.name), ...give.pks.map(x => `Choix R${x.round} ${x.year}`)].join(', '),
+    get: [...get.pls.map(x => x.name), ...get.pks.map(x => `Choix R${x.round} ${x.year}`)].join(', ')
+  });
+
+  ui.tradeGive = []; ui.tradeGet = []; ui.tradeRetain = false;
+  saveToLocal(); renderAll();
+  showToast(`🤝 Échange conclu avec ${pTeam.name} !`, 'success');
+}
+
+function extendPlayer(id) {
+  const uTeam = state.teams[state.userTeam];
+  const p = uTeam.roster.find(x => x.id === id);
+  if (!p) return;
+  const newAav = Number(Math.max(0.95, (p.ovr - 74) * 0.65).toFixed(2));
+  const newYrs = p.age <= 27 ? 6 : 3;
+  p.aav = newAav; p.yrs = newYrs;
+  saveToLocal(); renderAll();
+  showToast(`✍️ ${p.name} prolongé : ${newYrs} ans à ${newAav} M$ !`, 'success');
+}
+
+function buyoutPlayer(id) {
+  const uTeam = state.teams[state.userTeam];
+  const p = uTeam.roster.find(x => x.id === id);
+  if (!p) return;
+  const penalty = Number((p.aav * (p.age < 26 ? 0.33 : 0.66) * 0.5).toFixed(2));
+  uTeam.buyoutCap = Number(((uTeam.buyoutCap || 0) + penalty).toFixed(2));
+  uTeam.roster = uTeam.roster.filter(x => x.id !== id);
+  p.yrs = 0; state.freeAgents.unshift(p);
+  saveToLocal(); renderAll();
+  showToast(`💸 Contrat de ${p.name} racheté (+${penalty} M$ de pénalité).`, 'info');
+}
+
+function moveAhl(id, toNhl) {
+  const uTeam = state.teams[state.userTeam];
+  if (toNhl) {
+    const p = uTeam.ahl.find(x => x.id === id);
+    if (!p) return;
+    uTeam.ahl = uTeam.ahl.filter(x => x.id !== id);
+    uTeam.roster.push(p);
+  } else {
+    const p = uTeam.roster.find(x => x.id === id);
+    if (!p) return;
+    uTeam.roster = uTeam.roster.filter(x => x.id !== id);
+    uTeam.ahl.unshift(p);
+  }
+  saveToLocal(); renderAll();
+}
+
+function hireCoach(idx) {
+  const uTeam = state.teams[state.userTeam];
+  uTeam.coach = { ...COACH_POOL[idx] };
+  saveToLocal(); renderAll();
+  showToast(`👔 ${uTeam.coach.name} engagé comme entraîneur-chef !`, 'success');
+}
+
+function signFreeAgent(id) {
+  const p = state.freeAgents.find(x => x.id === id);
+  if (!p) return;
+  const uTeam = state.teams[state.userTeam];
+  if (getTeamCap(uTeam) + p.aav > SALARY_CAP) { showToast('Plafond salarial dépassé !', 'error'); return; }
+  state.freeAgents = state.freeAgents.filter(x => x.id !== id);
+  p.yrs = randInt(1, 3);
+  uTeam.roster.push(p);
+  saveToLocal(); renderAll();
+  showToast(`✍️ ${p.name} signé pour ${p.aav} M$ !`, 'success');
+}
+
+function claimWaiver(idx) {
+  const w = state.waivers[idx];
+  if (!w) return;
+  const fromTeam = state.teams[w.from];
+  fromTeam.roster = fromTeam.roster.filter(x => x.id !== w.player.id);
+  state.teams[state.userTeam].roster.push(w.player);
+  state.waivers.splice(idx, 1);
+  saveToLocal(); renderAll();
+  showToast(`🚨 ${w.player.name} réclamé au ballottage !`, 'success');
+}
+
+function handleTapSwap(idx) {
+  const uTeam = state.teams[state.userTeam];
+  if (ui.swapSelected === null) { ui.swapSelected = idx; renderAll(); return; }
+  if (ui.swapSelected !== idx) {
+    const tmp = uTeam.roster[ui.swapSelected];
+    uTeam.roster[ui.swapSelected] = uTeam.roster[idx];
+    uTeam.roster[idx] = tmp;
+    saveToLocal();
+  }
+  ui.swapSelected = null;
+  renderAll();
+}
+
+/* ============================================================================
+ * 10. SAUVEGARDE LOCALE, EXPORT/IMPORT & GUIDE PWA
+ * ============================================================================ */
+function saveToLocal() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function loadFromLocal() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) { state = JSON.parse(raw); return true; }
+  } catch (e) {}
+  return false;
+}
+
+function openSaveModal() {
+  openModal(`
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-base font-black text-white">💾 Sauvegarde & Appli Mobile</h3>
+      <button onclick="closeModal()" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-bold text-xs">✕</button>
+    </div>
+    <div class="space-y-2.5">
+      <button onclick="copySaveCode()" class="w-full py-2.5 rounded-xl bg-sky-500 text-slate-950 font-black text-xs">📋 Copier le code de sauvegarde</button>
+      <textarea id="import-save-txt" rows="3" placeholder="Collez un code de sauvegarde ici..." class="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-200"></textarea>
+      <button onclick="importSaveCode()" class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs">📥 Importer la sauvegarde</button>
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-300 space-y-1">
+        <div class="font-black text-sky-400">📱 Installer sur votre téléphone (PWA)</div>
+        <p>1. Hébergez ce fichier nommé <b>index.html</b> sur GitHub Pages ou Netlify.</p>
+        <p>2. Ouvrez le lien dans Safari (iPhone) ou Chrome (Android) → <b>Ajouter à l'écran d'accueil</b>.</p>
+      </div>
+      <button onclick="localStorage.removeItem('${SAVE_KEY}');state=null;closeModal();renderAll();" class="w-full py-2 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 font-bold text-xs">🗑️ Nouvelle Carrière (Menu principal)</button>
+    </div>
+  `);
+}
+
+function copySaveCode() {
+  const ta = document.createElement('textarea');
+  ta.value = JSON.stringify(state);
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  ta.remove();
+  showToast('Sauvegarde copiée dans le presse-papiers !', 'success');
+}
+
+function importSaveCode() {
+  try {
+    const val = document.getElementById('import-save-txt').value.trim();
+    const parsed = JSON.parse(val);
+    if (!parsed.teams || !parsed.userTeam) throw new Error('Invalide');
+    state = parsed;
+    saveToLocal(); closeModal(); renderAll();
+    showToast('Sauvegarde importée avec succès !', 'success');
+  } catch (e) { showToast('Code de sauvegarde invalide.', 'error'); }
+}
+
+/* ============================================================================
+ * 11. RENDU DE L'INTERFACE (MENU + 5 ONGLETS)
+ * ============================================================================ */
+function setTab(t) { ui.tab = t; ui.swapSelected = null; renderAll(); }
+
+function renderAll() {
+  const app = document.getElementById('app');
+  const nav = document.getElementById('bottom-nav');
+
+  if (!state) {
+    nav.classList.add('hidden');
+    app.innerHTML = renderStartScreen();
+    return;
+  }
+
+  nav.classList.remove('hidden');
+  ['sim','team','league','trade','post'].forEach(t => {
+    const btn = document.getElementById(`nav-${t}`);
+    btn.className = `flex flex-col items-center justify-center gap-0.5 active:scale-95 transition ${ui.tab === t ? 'text-sky-400' : 'text-slate-400'}`;
+  });
+  document.getElementById('nav-post-label').textContent = state.phase === 'OFFSEASON' ? 'Intersaison' : 'Séries';
+
+  const uTeam = state.teams[state.userTeam];
+  const header = `
+    <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 px-3.5 py-2.5 flex items-center justify-between">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center p-1 shrink-0">${teamLogoHtml(uTeam, 'w-7 h-7')}</div>
+        <div class="min-w-0">
+          <div class="text-xs font-black text-white truncate">${uTeam.name}</div>
+          <div class="text-[10px] text-slate-400 font-bold">${state.seasonYear}-${String(state.seasonYear+1).slice(-2)} • ${uTeam.w}-${uTeam.l}-${uTeam.otl} (${uTeam.w*2+uTeam.otl} pts)</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="openInboxModal()" class="relative w-8 h-8 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-sm">
+          📥${state.inbox.some(x => !x.read) ? '<span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-rose-500"></span>' : ''}
+        </button>
+        <button onclick="openSaveModal()" class="w-8 h-8 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-sm">⚙️</button>
+      </div>
+    </header>
+  `;
+
+  let body = '';
+  if (ui.tab === 'sim') body = renderSimTab();
+  else if (ui.tab === 'team') body = renderTeamTab();
+  else if (ui.tab === 'league') body = renderLeagueTab();
+  else if (ui.tab === 'trade') body = renderTradeTab();
+  else body = renderPostTab();
+
+  app.innerHTML = `${header}<main class="p-3.5 space-y-3 flex-1">${body}</main>`;
+}
+
+function renderStartScreen() {
+  return `
+    <div class="p-4 space-y-5">
+      <div class="text-center pt-4">
+        <div class="inline-block px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-400 text-[10px] font-black uppercase tracking-wider mb-2">Édition 2026-2027 • PWA</div>
+        <h1 class="text-2xl font-black text-white">Mode Franchise LNH</h1>
+        <p class="text-xs text-slate-400 mt-1">Choisissez une franchise LNH ou lancez une équipe d'expansion</p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-3.5">
+        <div class="text-xs font-black uppercase text-amber-400 mb-2.5">✨ Mode Expansion (33e Équipe)</div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          ${EXPANSION_PRESETS.map((ex, i) => `
+            <button onclick='startNewFranchise("${ex.code}", EXPANSION_PRESETS[${i}])' class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 hover:border-sky-400 active:scale-95 transition text-left">
+              <div class="w-9 h-9 rounded-lg bg-slate-900 p-1 flex items-center justify-center shrink-0">${teamLogoHtml(ex, 'w-7 h-7')}</div>
+              <div class="min-w-0">
+                <div class="text-[11px] font-black text-white truncate">${ex.name}</div>
+                <div class="text-[9px] text-slate-400">${ex.div}</div>
+              </div>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-3.5">
+        <div class="text-xs font-black uppercase text-sky-400 mb-2.5">🏒 Les 32 Équipes de la LNH</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          ${TEAM_META.map(t => `
+            <button onclick="startNewFranchise('${t.code}')" class="flex items-center gap-2 p-2 rounded-xl bg-slate-950/90 border border-slate-800 hover:border-sky-400 active:scale-95 transition text-left">
+              <div class="w-8 h-8 rounded-lg bg-slate-900 p-0.5 flex items-center justify-center shrink-0">${teamLogoHtml(t, 'w-7 h-7')}</div>
+              <div class="min-w-0">
+                <div class="text-[11px] font-black text-white truncate">${t.code}</div>
+                <div class="text-[9px] text-slate-400 truncate">${t.name.split(' ').slice(-1)[0]}</div>
+              </div>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderSimTab() {
+  const uTeam = state.teams[state.userTeam];
+  const form = getTeamForm(uTeam);
+  const nextGame = state.schedule.find(g => !g.played && (g.home === uTeam.code || g.away === uTeam.code));
+  const opp = nextGame ? state.teams[nextGame.home === uTeam.code ? nextGame.away : nextGame.home] : null;
+  const cap = getTeamCap(uTeam);
+
+  return `
+    ${state.phase === 'REGULAR' && nextGame ? `
+      <div class="glass-card rounded-2xl p-4">
+        <div class="flex items-center justify-between text-[10px] font-black uppercase text-slate-400 mb-3">
+          <span>Prochain Match • Jour ${nextGame.day}</span>
+          <span class="text-sky-400">10D: ${form.l10Text} • Séq: ${form.streakText}</span>
+        </div>
+        <div class="grid grid-cols-3 items-center text-center mb-4">
+          <div>
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center p-1.5 mb-1">${teamLogoHtml(uTeam, 'w-11 h-11')}</div>
+            <div class="text-xs font-black text-white">${uTeam.short}</div>
+            <div class="text-[10px] text-slate-400">${uTeam.w}-${uTeam.l}-${uTeam.otl}</div>
+          </div>
+          <div class="text-xs font-black text-slate-500">${nextGame.home === uTeam.code ? 'VS' : '@'}</div>
+          <div>
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center p-1.5 mb-1">${teamLogoHtml(opp, 'w-11 h-11')}</div>
+            <div class="text-xs font-black text-white">${opp.short}</div>
+            <div class="text-[10px] text-slate-400">${opp.w}-${opp.l}-${opp.otl}</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 mb-2">
+          <button onclick="simDays(1)" class="py-2.5 rounded-xl bg-sky-500 text-slate-950 font-black text-xs active:scale-95">▶ Simuler 1 Jour</button>
+          <button onclick="startLiveGame('${nextGame.id}', false)" class="py-2.5 rounded-xl bg-rose-500 text-white font-black text-xs active:scale-95">📺 En Direct</button>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button onclick="simDays(7)" class="py-2 rounded-xl bg-slate-900 border border-slate-800 text-[11px] font-bold text-slate-200">⏩ 1 Sem.</button>
+          <button onclick="simDays(30)" class="py-2 rounded-xl bg-slate-900 border border-slate-800 text-[11px] font-bold text-slate-200">⏩ 1 Mois</button>
+          <button onclick="simDays(200)" class="py-2 rounded-xl bg-slate-900 border border-slate-800 text-[11px] font-bold text-amber-300">🏆 Séries</button>
+        </div>
+      </div>
+    ` : `
+      <div class="glass-card rounded-2xl p-4 text-center">
+        <div class="text-sm font-black text-amber-400 mb-2">${state.phase === 'PLAYOFFS' ? '🏆 Séries éliminatoires en cours !' : '☀️ Intersaison en cours !'}</div>
+        <button onclick="setTab('post')" class="px-5 py-2.5 rounded-xl bg-sky-500 text-slate-950 font-black text-xs">Aller à l'onglet ${state.phase === 'PLAYOFFS' ? 'Séries' : 'Intersaison'}</button>
+      </div>
+    `}
+
+    <div class="grid grid-cols-2 gap-2">
+      <div class="glass-card rounded-xl p-3">
+        <div class="text-[10px] text-slate-400 font-bold uppercase">Masse Salariale</div>
+        <div class="text-sm font-black ${cap > SALARY_CAP ? 'text-rose-400' : 'text-emerald-400'}">${cap} / ${SALARY_CAP} M$</div>
+      </div>
+      <div class="glass-card rounded-xl p-3">
+        <div class="text-[10px] text-slate-400 font-bold uppercase">Confiance Proprio</div>
+        <div class="text-sm font-black text-sky-400">${uTeam.ownerTrust}% • ${uTeam.goal}</div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2">
+      <button onclick="openCalendarModal()" class="glass-card rounded-xl p-3 text-left active:scale-95 transition"><div class="text-sm font-black text-white">📅 Calendrier</div><div class="text-[10px] text-slate-400">Simuler jusqu'à un match</div></button>
+      <button onclick="openCreatePlayerModal()" class="glass-card rounded-xl p-3 text-left active:scale-95 transition"><div class="text-sm font-black text-white">➕ Créer Joueur</div><div class="text-[10px] text-slate-400">LNH, AHL ou Repêchage</div></button>
+      <button onclick="openTransactionsModal()" class="glass-card rounded-xl p-3 text-left active:scale-95 transition"><div class="text-sm font-black text-white">📜 Transactions</div><div class="text-[10px] text-slate-400">${state.transactions.length} échange(s)</div></button>
+      <button onclick="openHofModal()" class="glass-card rounded-xl p-3 text-left active:scale-95 transition"><div class="text-sm font-black text-white">🏛️ Temple</div><div class="text-[10px] text-slate-400">${state.hof.length} légende(s) • ${state.cupWinners.length} Coupe(s)</div></button>
+    </div>
+  `;
+}
+
+function renderTeamTab() {
+  const uTeam = state.teams[state.userTeam];
+  const subNav = `
+    <div class="grid grid-cols-4 gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+      ${[['lines','Lignes'],['cap','Cap'],['ahl','AHL'],['coach','Coach']].map(([k,lbl]) => `
+        <button onclick="ui.teamSub='${k}';renderAll()" class="py-1.5 rounded-lg text-[11px] font-black ${ui.teamSub===k?'bg-sky-500 text-slate-950':'text-slate-400'}">${lbl}</button>
+      `).join('')}
+    </div>
+  `;
+
+  if (ui.teamSub === 'lines') {
+    return `${subNav}
+      <div class="text-[10px] text-slate-400 px-1">Appuyez sur 2 joueurs pour les échanger de place • Bouton <b>i</b> pour la fiche</div>
+      <div class="grid grid-cols-2 gap-2">
+        ${uTeam.roster.map((p, idx) => `
+          <div onclick="handleTapSwap(${idx})" class="p-2.5 rounded-xl border cursor-pointer transition ${ui.swapSelected===idx?'bg-sky-500/20 border-sky-400':'bg-slate-900/90 border-slate-800'}">
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center gap-1.5 min-w-0">
+                ${playerAvatarHtml(p, uTeam, 'w-7 h-7')}
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold text-white truncate">${p.leader?`<span class="text-amber-400 font-black">[${p.leader}]</span> `:''}${p.name}</div>
+                  <div class="text-[9px] text-slate-400">${p.pos} • ${p.pos==='G'?(p.sa?(p.sv/p.sa).toFixed(3):'.000'):`${p.pts} pts`}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="text-xs font-black text-sky-400">${p.ovr}</span>
+                <button onclick="event.stopPropagation();openPlayerCard('${p.id}')" class="w-5 h-5 rounded bg-slate-800 text-slate-200 text-[10px] font-black">i</button>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  if (ui.teamSub === 'cap') {
+    const cap = getTeamCap(uTeam);
+    return `${subNav}
+      <div class="glass-card rounded-xl p-3 flex justify-between items-center">
+        <div><div class="text-[10px] text-slate-400 uppercase font-bold">Plafond Salarial</div><div class="text-base font-black ${cap>SALARY_CAP?'text-rose-400':'text-emerald-400'}">${cap} / ${SALARY_CAP} M$</div></div>
+        <div class="text-right text-[10px] text-slate-400">Rachat: ${uTeam.buyoutCap||0} M$<br/>Retenu: ${uTeam.retainedCap||0} M$</div>
+      </div>
+      <div class="space-y-1.5">
+        ${[...uTeam.roster].sort((a,b)=>b.aav-a.aav).map(p => `
+          <div class="glass-card rounded-xl p-2.5 flex items-center justify-between gap-2">
+            <button onclick="openPlayerCard('${p.id}')" class="flex items-center gap-2 min-w-0 text-left">
+              ${playerAvatarHtml(p, uTeam, 'w-8 h-8')}
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-white truncate">${p.name} <span class="text-sky-400">(${p.ovr})</span></div>
+                <div class="text-[10px] text-slate-400">${p.aav} M$ • ${p.yrs} an(s)</div>
+              </div>
+            </button>
+            <div class="flex gap-1 shrink-0">
+              ${p.yrs <= 1 ? `<button onclick="extendPlayer('${p.id}')" class="px-2 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black text-[10px]">Prolonger</button>` : ''}
+              <button onclick="buyoutPlayer('${p.id}')" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-300 font-bold text-[10px]">Racheter</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  if (ui.teamSub === 'ahl') {
+    return `${subNav}
+      <div class="text-xs font-black text-sky-400">🌱 Banque d'Espoirs / AHL (${uTeam.ahl.length})</div>
+      <div class="space-y-1.5">
+        ${uTeam.ahl.map(p => `
+          <div class="glass-card rounded-xl p-2.5 flex items-center justify-between gap-2">
+            <button onclick="openPlayerCard('${p.id}')" class="flex items-center gap-2 min-w-0 text-left">
+              ${playerAvatarHtml(p, uTeam, 'w-8 h-8')}
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-white truncate">${p.name} ${potBadge(p.pot)}</div>
+                <div class="text-[10px] text-slate-400">${p.pos} • ${p.age}a • AHL: ${p.pos==='G'?`${p.ahlW}V`:`${p.ahlG}B ${p.ahlA}A ${p.ahlPts}P (${p.ahlGp}pj)`}</div>
+              </div>
+            </button>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs font-black text-sky-400">${p.ovr}</span>
+              <button onclick="moveAhl('${p.id}', true)" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black text-[10px]">⬆ LNH</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="text-xs font-black text-slate-400 pt-2">Renvoyer un joueur de la LNH en AHL</div>
+      <div class="space-y-1">
+        ${uTeam.roster.slice(-6).map(p => `
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-2 flex items-center justify-between">
+            <span class="text-xs text-slate-200 font-bold">${p.name} (${p.pos}, ${p.ovr})</span>
+            <button onclick="moveAhl('${p.id}', false)" class="px-2 py-1 rounded-lg bg-slate-800 text-amber-300 font-bold text-[10px]">⬇ AHL</button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  // Coach
+  return `${subNav}
+    <div class="glass-card rounded-2xl p-3.5">
+      <div class="text-[10px] uppercase font-black text-sky-400 mb-1">Entraîneur-Chef actuel</div>
+      <div class="text-base font-black text-white">${uTeam.coach.name}</div>
+      <div class="flex gap-2 mt-2 text-xs font-bold">
+        <span class="px-2 py-1 rounded bg-slate-950 border border-slate-800">Attaque: <b class="text-sky-400">${uTeam.coach.off}</b></span>
+        <span class="px-2 py-1 rounded bg-slate-950 border border-slate-800">Défense: <b class="text-emerald-400">${uTeam.coach.def}</b></span>
+        <span class="px-2 py-1 rounded bg-slate-950 border border-slate-800">Enseign.: <b class="text-amber-400">${uTeam.coach.teach}</b></span>
+      </div>
+    </div>
+    <div class="text-xs font-black text-slate-300">Entraîneurs disponibles</div>
+    <div class="space-y-1.5">
+      ${COACH_POOL.map((c, i) => `
+        <div class="glass-card rounded-xl p-2.5 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold text-white">${c.name}</div>
+            <div class="text-[10px] text-slate-400">ATT ${c.off} • DEF ${c.def} • ENS ${c.teach} • ${c.sal} M$</div>
+          </div>
+          <button onclick="hireCoach(${i})" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-black text-[10px]">Engager</button>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderLeagueTab() {
+  const subNav = `
+    <div class="grid grid-cols-3 gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+      ${[['standings','Classement'],['leaders','Meneurs'],['fa','Agents Libres']].map(([k,lbl]) => `
+        <button onclick="ui.leagueSub='${k}';renderAll()" class="py-1.5 rounded-lg text-[11px] font-black ${ui.leagueSub===k?'bg-sky-500 text-slate-950':'text-slate-400'}">${lbl}</button>
+      `).join('')}
+    </div>
+  `;
+
+  if (ui.leagueSub === 'standings') {
+    const list = getSortedStandings();
+    return `${subNav}
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <table class="w-full text-xs">
+          <thead class="bg-slate-900 text-[10px] text-slate-400 uppercase border-b border-slate-800">
+            <tr><th class="py-2 px-2.5 text-left">Équipe</th><th>PJ</th><th>V</th><th>D</th><th>DP</th><th>PTS</th><th class="pr-2.5 text-right">10D</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/70">
+            ${list.map((t, i) => {
+              const f = getTeamForm(t);
+              return `
+                <tr class="${t.code===state.userTeam?'bg-sky-500/15 font-bold text-white':'text-slate-300'}">
+                  <td class="py-2 px-2.5 flex items-center gap-1.5"><span class="text-[10px] text-slate-500 w-4">${i+1}</span>${teamLogoHtml(t, 'w-5 h-5')}<span class="font-bold">${t.short}</span></td>
+                  <td class="text-center">${t.w+t.l+t.otl}</td>
+                  <td class="text-center">${t.w}</td>
+                  <td class="text-center">${t.l}</td>
+                  <td class="text-center">${t.otl}</td>
+                  <td class="text-center font-black text-sky-400">${t.w*2+t.otl}</td>
+                  <td class="pr-2.5 text-right text-[10px] text-slate-400">${f.l10Text}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  if (ui.leagueSub === 'leaders') {
+    const skaters = Object.values(state.teams).flatMap(t => t.roster.filter(p => p.pos !== 'G').map(p => ({ ...p, team: t.code }))).sort((a,b) => b.pts - a.pts || b.g - a.g).slice(0, 20);
+    const goalies = Object.values(state.teams).flatMap(t => t.roster.filter(p => p.pos === 'G' && p.gp > 0).map(p => ({ ...p, team: t.code }))).sort((a,b) => b.w - a.w).slice(0, 10);
+    return `${subNav}
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="px-3 py-2 bg-slate-900 text-[11px] font-black uppercase text-sky-400">🔥 Meneurs Patineurs</div>
+        <table class="w-full text-xs">
+          <thead class="text-[10px] text-slate-400 border-b border-slate-800"><tr><th class="py-1.5 px-2 text-left">Joueur</th><th>Éq.</th><th>B</th><th>A</th><th class="pr-3 text-right">PTS</th></tr></thead>
+          <tbody class="divide-y divide-slate-800/70">
+            ${skaters.map(p => `
+              <tr>
+                <td class="py-1.5 px-2"><button onclick="openPlayerCard('${p.id}')" class="flex items-center gap-1.5 text-left">${playerAvatarHtml(p, state.teams[p.team], 'w-6 h-6')}<span class="font-bold text-white truncate max-w-[130px]">${p.name}</span></button></td>
+                <td class="text-center text-slate-400 font-bold">${p.team}</td>
+                <td class="text-center">${p.g}</td><td class="text-center">${p.a}</td>
+                <td class="pr-3 text-right font-black text-sky-400">${p.pts}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+      ${goalies.length ? `
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <div class="px-3 py-2 bg-slate-900 text-[11px] font-black uppercase text-emerald-400">🧤 Meneurs Gardiens</div>
+          <table class="w-full text-xs">
+            <thead class="text-[10px] text-slate-400 border-b border-slate-800"><tr><th class="py-1.5 px-2 text-left">Gardien</th><th>Éq.</th><th>V</th><th class="pr-3 text-right">%Arr</th></tr></thead>
+            <tbody class="divide-y divide-slate-800/70">
+              ${goalies.map(g => `
+                <tr>
+                  <td class="py-1.5 px-2"><button onclick="openPlayerCard('${g.id}')" class="flex items-center gap-1.5 text-left">${playerAvatarHtml(g, state.teams[g.team], 'w-6 h-6')}<span class="font-bold text-white truncate max-w-[130px]">${g.name}</span></button></td>
+                  <td class="text-center text-slate-400 font-bold">${g.team}</td>
+                  <td class="text-center font-bold">${g.w}</td>
+                  <td class="pr-3 text-right font-black text-emerald-400">${g.sa?(g.sv/g.sa).toFixed(3):'.000'}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : ''}
+    `;
+  }
+
+  // Agents Libres & Ballottage
+  return `${subNav}
+    ${state.waivers.length ? `
+      <div class="glass-card rounded-2xl p-3 border-amber-500/40">
+        <div class="text-xs font-black text-amber-400 mb-2">🚨 Joueurs au Ballottage (Waivers)</div>
+        <div class="space-y-1.5">
+          ${state.waivers.map((w, i) => `
+            <div class="flex items-center justify-between bg-slate-950 rounded-xl p-2">
+              <div class="text-xs font-bold text-white">${w.player.name} (${w.player.pos}, ${w.player.ovr}) • ${w.player.aav} M$</div>
+              <button onclick="claimWaiver(${i})" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-black text-[10px]">Réclamer</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    ` : ''}
+    <div class="space-y-1.5">
+      ${state.freeAgents.slice(0, 30).map(fa => `
+        <div class="glass-card rounded-xl p-2.5 flex items-center justify-between gap-2">
+          <button onclick="openPlayerCard('${fa.id}')" class="flex items-center gap-2 min-w-0 text-left">
+            ${playerAvatarHtml(fa, null, 'w-8 h-8')}
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">${fa.name} <span class="text-sky-400">(${fa.ovr})</span></div>
+              <div class="text-[10px] text-slate-400">${fa.pos} • ${fa.age} ans • Demande ${fa.aav} M$</div>
+            </div>
+          </button>
+          <button onclick="signFreeAgent('${fa.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-black text-[10px] shrink-0">Signer</button>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderTradeTab() {
+  const uTeam = state.teams[state.userTeam];
+  const others = Object.values(state.teams).filter(t => t.code !== state.userTeam).sort((a,b) => a.name.localeCompare(b.name));
+  if (!ui.tradePartner || !state.teams[ui.tradePartner]) ui.tradePartner = others[0].code;
+  const pTeam = state.teams[ui.tradePartner];
+
+  const calcVal = (team, ids) => [...team.roster, ...team.ahl, ...team.picks].filter(x => ids.includes(x.id)).reduce((s, x) => s + assetValue(x), 0);
+  const vGive = calcVal(uTeam, ui.tradeGive) + (ui.tradeRetain ? 12 : 0);
+  const vGet = calcVal(pTeam, ui.tradeGet);
+
+  return `
+    <div class="glass-card rounded-2xl p-3 space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-black text-sky-400">Partenaire :</span>
+        <select onchange="ui.tradePartner=this.value;ui.tradeGet=[];renderAll()" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs font-bold text-white">
+          ${others.map(t => `<option value="${t.code}" ${t.code===pTeam.code?'selected':''}>${t.name} (${t.w}-${t.l}-${t.otl})</option>`).join('')}
+        </select>
+      </div>
+      <div class="flex items-center justify-between text-xs bg-slate-950 rounded-xl p-2.5 border border-slate-800">
+        <div>Vous offrez : <b class="text-sky-400">${vGive}</b></div>
+        <div>Vous recevez : <b class="text-amber-400">${vGet}</b></div>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <label class="flex items-center gap-1.5 text-[11px] font-bold text-slate-300">
+          <input type="checkbox" ${ui.tradeRetain?'checked':''} onchange="ui.tradeRetain=this.checked;renderAll()" class="accent-sky-400" /> Retenir 50% salaire
+        </label>
+        <button onclick="executeTrade()" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs active:scale-95">🤝 Proposer l'échange</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2">
+      <div class="glass-card rounded-xl p-2 space-y-1 max-h-[55vh] overflow-y-auto">
+        <div class="text-[10px] font-black uppercase text-sky-400 px-1">Vos actifs (${uTeam.short})</div>
+        ${uTeam.picks.slice(0,6).map(pk => `
+          <button onclick="toggleTradeItem('give','${pk.id}')" class="w-full text-left p-1.5 rounded-lg text-[10px] font-bold border ${ui.tradeGive.includes(pk.id)?'bg-sky-500/25 border-sky-400 text-white':'bg-slate-950 border-slate-800 text-slate-300'}">🎓 R${pk.round} ${pk.year} (${pk.orig})</button>
+        `).join('')}
+        ${uTeam.roster.map(p => `
+          <button onclick="toggleTradeItem('give','${p.id}')" class="w-full text-left p-1.5 rounded-lg text-[10px] font-bold border ${ui.tradeGive.includes(p.id)?'bg-sky-500/25 border-sky-400 text-white':'bg-slate-950 border-slate-800 text-slate-300'}">${p.name} (${p.ovr}) • ${p.aav}M</button>
+        `).join('')}
+      </div>
+      <div class="glass-card rounded-xl p-2 space-y-1 max-h-[55vh] overflow-y-auto">
+        <div class="text-[10px] font-black uppercase text-amber-400 px-1">Actifs (${pTeam.short})</div>
+        ${pTeam.picks.slice(0,6).map(pk => `
+          <button onclick="toggleTradeItem('get','${pk.id}')" class="w-full text-left p-1.5 rounded-lg text-[10px] font-bold border ${ui.tradeGet.includes(pk.id)?'bg-amber-500/25 border-amber-400 text-white':'bg-slate-950 border-slate-800 text-slate-300'}">🎓 R${pk.round} ${pk.year} (${pk.orig})</button>
+        `).join('')}
+        ${pTeam.roster.map(p => `
+          <button onclick="toggleTradeItem('get','${p.id}')" class="w-full text-left p-1.5 rounded-lg text-[10px] font-bold border ${ui.tradeGet.includes(p.id)?'bg-amber-500/25 border-amber-400 text-white':'bg-slate-950 border-slate-800 text-slate-300'}">${p.name} (${p.ovr}) • ${p.aav}M</button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderPostTab() {
+  if (state.phase === 'REGULAR') {
+    return `<div class="glass-card rounded-2xl p-6 text-center"><div class="text-3xl mb-2">🏆</div><div class="text-sm font-black text-white">Saison régulière en cours</div><p class="text-xs text-slate-400 mt-1">Terminez les 82 matchs pour accéder aux Séries éliminatoires et à l'Intersaison.</p></div>`;
+  }
+
+  if (state.phase === 'PLAYOFFS') {
+    const po = state.playoffs;
+    return `
+      <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between">
+        <div>
+          <div class="text-xs font-black text-amber-400 uppercase">Séries • Ronde ${po.round}</div>
+          <div class="text-[11px] text-slate-400">${po.champion ? `🏆 Champion : ${state.teams[po.champion].name}` : 'Séries au meilleur de 7'}</div>
+        </div>
+        ${po.champion
+          ? `<button onclick="startOffseason()" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs">☀️ Intersaison →</button>`
+          : `<button onclick="simPlayoffGame()" class="px-3.5 py-2 rounded-xl bg-sky-500 text-slate-950 font-black text-xs">▶ Simuler 1 Match</button>`}
+      </div>
+      <div class="space-y-2">
+        ${po.series.map((s, idx) => {
+          const t1 = state.teams[s.t1], t2 = state.teams[s.t2];
+          const isUserSeries = (s.t1 === state.userTeam || s.t2 === state.userTeam) && s.w1 < 4 && s.w2 < 4;
+          return `
+            <div class="glass-card rounded-xl p-3 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                ${teamLogoHtml(t1, 'w-7 h-7')}
+                <span class="text-xs font-black ${s.w1>=4?'text-emerald-400':'text-white'}">${t1.short} ${s.w1}</span>
+                <span class="text-[10px] text-slate-500">-</span>
+                <span class="text-xs font-black ${s.w2>=4?'text-emerald-400':'text-white'}">${s.w2} ${t2.short}</span>
+                ${teamLogoHtml(t2, 'w-7 h-7')}
+              </div>
+              ${isUserSeries ? `<button onclick="startLiveGame(null, true, ${idx})" class="px-2.5 py-1 rounded-lg bg-rose-500 text-white font-black text-[10px]">📺 En Direct</button>` : `<span class="text-[10px] text-slate-500 font-bold">${s.conf}</span>`}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  // OFFSEASON
+  if (state.offseasonStep === 'AWARDS') {
+    const aw = state.lastAwards || { artRoss:'-', rocket:'-', retired:[] };
+    return `
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <div class="text-base font-black text-amber-400">🏆 Gala des Trophées & Retraites</div>
+        <div class="bg-slate-950 rounded-xl p-3 text-xs space-y-1">
+          <div>🥇 Art Ross (Meilleur pointeur) : <b class="text-white">${aw.artRoss}</b></div>
+          <div>🎯 Maurice-Richard (Meilleur buteur) : <b class="text-white">${aw.rocket}</b></div>
+        </div>
+        <div class="text-xs font-bold text-slate-300">Retraites (${aw.retired.length}) : ${aw.retired.map(r => `${r.name} (${r.team})`).join(', ') || 'Aucune'}</div>
+        <button onclick="advanceOffseasonStep('DRAFT');simDraftUntilUser();" class="w-full py-3 rounded-xl bg-sky-500 text-slate-950 font-black text-sm">🎓 Aller au Repêchage LNH →</button>
+      </div>
+    `;
+  }
+
+  if (state.offseasonStep === 'DRAFT') {
+    const ds = state.draftState;
+    const totalTeams = ds.order.length;
+    const done = ds.pickNum > totalTeams * 2;
+    const avail = state.draftClass.filter(x => !x.draftedBy).slice(0, 20);
+    return `
+      <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between">
+        <div>
+          <div class="text-xs font-black text-sky-400">🎓 Salle du Repêchage ${state.seasonYear + 1}</div>
+          <div class="text-[11px] text-slate-400">${done ? 'Repêchage terminé !' : `Choix #${ds.pickNum} — C'est à votre tour (${state.userTeam}) !`}</div>
+        </div>
+        <button onclick="advanceOffseasonStep('NEXT_SEASON')" class="px-3 py-2 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs">Saison suivante →</button>
+      </div>
+      ${!done ? `
+        <div class="space-y-1.5">
+          ${avail.map(p => `
+            <div class="glass-card rounded-xl p-2.5 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-white">#${p.rank} ${p.name} ${potBadge(p.pot)}</div>
+                <div class="text-[10px] text-slate-400">${p.pos} • ${p.league} • OVR ${p.ovr}</div>
+              </div>
+              <button onclick="draftPlayerUser('${p.id}')" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-black text-[10px]">Repêcher</button>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+    `;
+  }
+  return '';
+}
+
+/* ============================================================================
+ * 12. MODALES SECONDAIRES (CALENDRIER, INBOX, TRANSACTIONS, TEMPLE)
+ * ============================================================================ */
+function openCalendarModal() {
+  const uTeam = state.teams[state.userTeam];
+  const upcoming = state.schedule.filter(g => !g.played && (g.home === uTeam.code || g.away === uTeam.code)).slice(0, 15);
+  openModal(`
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-base font-black text-white">📅 Prochains Matchs</h3>
+      <button onclick="closeModal()" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-bold text-xs">✕</button>
+    </div>
+    <div class="space-y-1.5">
+      ${upcoming.map((g, idx) => {
+        const isHome = g.home === uTeam.code;
+        const opp = state.teams[isHome ? g.away : g.home];
+        return `
+          <div class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] font-black text-slate-300">J${g.day}</span>
+              <span class="text-[10px] font-bold ${isHome?'text-emerald-400':'text-amber-300'}">${isHome?'VS':'@'}</span>
+              ${teamLogoHtml(opp, 'w-6 h-6')}
+              <span class="text-xs font-bold text-white">${opp.name}</span>
+            </div>
+            <button onclick="simToTargetDay(${g.day})" class="px-2.5 py-1 rounded-lg bg-sky-500 text-slate-950 font-black text-[10px]">${idx===0?'▶ Jouer':'⏩ Ici'}</button>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `);
+}
+
+function openInboxModal() {
+  state.inbox.forEach(x => x.read = true);
+  saveToLocal();
+  openModal(`
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-base font-black text-white">📥 Boîte de réception</h3>
+      <button onclick="closeModal();renderAll();" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-bold text-xs">✕</button>
+    </div>
+    <div class="space-y-2">
+      ${state.inbox.slice(0, 20).map(m => `
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+          <div class="text-xs font-black text-sky-400">${m.title}</div>
+          <div class="text-xs text-slate-300 mt-0.5">${m.body}</div>
+        </div>
+      `).join('')}
+    </div>
+  `);
+}
+
+function openTransactionsModal() {
+  openModal(`
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-base font-black text-white">📜 Journal des Transactions</h3>
+      <button onclick="closeModal()" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-bold text-xs">✕</button>
+    </div>
+    <div class="space-y-2">
+      ${state.transactions.length ? state.transactions.map(t => `
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs">
+          <div class="text-[10px] font-black text-slate-500 mb-1">${t.season} • ${t.t1} ↔ ${t.t2}</div>
+          <div class="text-slate-300"><b>${t.t1}</b> cède : ${t.give || 'Rien'}</div>
+          <div class="text-emerald-400"><b>${t.t1}</b> reçoit : ${t.get || 'Rien'}</div>
+        </div>
+      `).join('') : '<div class="text-xs text-slate-500 text-center py-4">Aucune transaction pour le moment.</div>'}
+    </div>
+  `);
+}
+
+function openHofModal() {
+  openModal(`
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-base font-black text-white">🏛️ Temple de la Renommée & Coupes</h3>
+      <button onclick="closeModal()" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-bold text-xs">✕</button>
+    </div>
+    <div class="space-y-3">
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+        <div class="text-[10px] font-black uppercase text-amber-400 mb-1.5">🏆 Champions de la Coupe Stanley</div>
+        ${state.cupWinners.length ? state.cupWinners.map(c => `<div class="text-xs text-white font-bold">${c.year} : ${state.teams[c.team]?.name || c.team}</div>`).join('') : '<div class="text-xs text-slate-500">Aucun champion encore.</div>'}
+      </div>
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+        <div class="text-[10px] font-black uppercase text-sky-400 mb-1.5">⭐ Intronisés au Temple</div>
+        ${state.hof.length ? state.hof.map(h => `<div class="text-xs text-white font-bold">${h.name} (${h.pos}, ${h.team}) — Cuvée ${h.year}</div>`).join('') : '<div class="text-xs text-slate-500">Aucun joueur retraité intronisé encore.</div>'}
+      </div>
+    </div>
+  `);
+}
+
+/* ============================================================================
+ * 13. INITIALISATION AU CHARGEMENT
+ * ============================================================================ */
+window.onload = function () {
+  loadFromLocal();
+  renderAll();
+};
+</script>
+</body>
+</html>
